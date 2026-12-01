@@ -60,17 +60,22 @@ var storageName = take('${replace(baseName, '-', '')}${environmentName}${uniq}',
 var jobGuardStorageName = take('${replace(baseName, '-', '')}jg${environmentName}${uniq}', 24)
 var keyVaultName = take('kv-${suffix}-${uniq}', 24)
 
+// Names match CoreConstants.Folders. The public ones are served as unsigned blob URIs
+// (GalleryCloudBlobContainerInformationProvider.KnownPublicFolders).
 var galleryContainers = [
-  'auditing'
-  'usercertificates'
-  'content'
-  'errors'
-  'packages'
-  'v3-flatcontainer'
-  'statistics'
-  'uploads'
-  'revalidation'
-  'validation'
+  { name: 'auditing', isPublic: false }
+  { name: 'user-certificates', isPublic: false }
+  { name: 'content', isPublic: false }
+  { name: 'packages', isPublic: true }
+  { name: 'symbol-packages', isPublic: true }
+  { name: 'v3-flatcontainer', isPublic: true }
+  { name: 'package-backups', isPublic: false }
+  { name: 'symbol-package-backups', isPublic: false }
+  { name: 'readmes', isPublic: false }
+  { name: 'packages-content', isPublic: false }
+  { name: 'uploads', isPublic: false }
+  { name: 'revalidation', isPublic: false }
+  { name: 'validation', isPublic: false }
 ]
 
 // Gallery.AzureStorage.<Name>.ConnectionString settings from docs/AppServiceSettings.md.
@@ -113,7 +118,7 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   properties: {
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
-    allowBlobPublicAccess: false
+    allowBlobPublicAccess: true // required for the public package containers
   }
 }
 
@@ -124,8 +129,8 @@ resource storageBlob 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01'
 
 resource galleryContainer 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = [for c in galleryContainers: {
   parent: storageBlob
-  name: c
-  properties: { publicAccess: 'None' }
+  name: c.name
+  properties: { publicAccess: c.isPublic ? 'Blob' : 'None' }
 }]
 
 resource jobGuardStorage 'Microsoft.Storage/storageAccounts@2023-05-01' = {

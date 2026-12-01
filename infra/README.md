@@ -6,7 +6,7 @@ Deploys NuGetGallery to Azure App Service (Windows, net472 retained). No applica
 
 - App Service plan, web app (system-assigned identity, Always On, health check `/api/health-probe`) and a `staging` slot (own identity, same settings, `WEBSITE_SWAP_WARMUP_PING_PATH=/api/health-probe`).
 - Key Vault (RBAC); web app and slot identities get *Key Vault Secrets User*.
-- Gallery storage account with the containers used by `Gallery.AzureStorage.*`, plus a separate job-guard storage account and `job-guard` container (see `job-guard.md`).
+- Gallery storage account with the containers named in `CoreConstants.Folders` (`packages`, `symbol-packages` and `v3-flatcontainer` are public-blob, as the app returns unsigned URIs for them; the account allows blob public access). During overlap the legacy and Azure hosts share one set of storage accounts, so point the `Gallery-AzureStorage-*` secrets at the existing accounts if you do not use this one, plus a separate job-guard storage account and `job-guard` container (see `job-guard.md`).
 - Log Analytics and Application Insights.
 - App settings and `SQLAzure` connection strings named as in `docs/AppServiceSettings.md`.
 
