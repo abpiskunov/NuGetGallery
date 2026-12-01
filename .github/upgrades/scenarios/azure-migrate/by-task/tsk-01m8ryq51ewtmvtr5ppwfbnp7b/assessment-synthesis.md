@@ -10,11 +10,11 @@ Target: `Any` (no agreed target). Source revision for all three scans: `84157384
 | B | assessment_01M8RZD3S78H03C6VCZ1KWV4NA | art_01M8RZMPSPVBPETZRQ3PVFE31P | completed, repo done | appcat-2673A6B0A10D68AB-e3067c4da983480ea8b0e4706a4d6ab9 (5241) | completed, azure-enrichment-9a4e09d5...bea3ce (5242), 15 proposals | 15/15 |
 | C | assessment_01M8RYWPD71H4Y5ZNE1EGG8H7C | art_01M8RZNYXX9CYPKJDRM5WWVBNP | completed, repo done | appcat-2673A6B0A10D68AB-09df7787f424436488046bf004e41f9b (5180) | completed, azure-enrichment-77fc79e4...fed8c, 14 proposals | 15/15 |
 
-The full enrichment publication keys are in the child scan artifacts named above.
+The full enrichment publication keys for B and C are in their child scan artifacts named above. A's artifact records five change-set IDs and the bounded `no_observations` receipt, not full enrichment publication keys.
 
 All three used target Any, source Solution and exact `projectPaths`; all findings are tagged Any. Every unit has partial inventory/findings coverage (analyzer's normal claim; absence is not resolution). Each assessment carries the warning "Invocation project enumeration is incomplete; absent projects were not withdrawn".
 
-Scan B's first assessment (assessment_01M8RYSAN8TJNPGVJEE6TFN6YS) was closed before it could be enriched. A fresh assessment was requested for the same units. The older publication `appcat-...-b23a981a...` still has 15 superseded landing nodes in the graph (`VirtualMachines.Windows` workloads). The landing lens returns 30 nodes for B. Filter by publication key `...e3067c4d...`; do not sum both runs.
+Scan B's first assessment (assessment_01M8RYSAN8TJNPGVJEE6TFN6YS) was enriched (acknowledged at revision 5186, 15 Windows VM proposals; original test report art_01M8RZ2QHRG357V9RYBM6YAHZF) and completed. It was then superseded because its landing proposals needed revision and a closed run cannot be re-enriched. A fresh assessment was requested for the same units. The older publication `appcat-...-b23a981a...` still has 15 superseded landing nodes in the graph (`VirtualMachines.Windows` workloads). The landing lens returns 30 nodes for B. Filter by publication key `...e3067c4d...`; do not sum both runs.
 
 ## Coverage map
 
