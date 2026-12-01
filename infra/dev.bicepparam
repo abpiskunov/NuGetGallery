@@ -10,6 +10,6 @@ param keyVaultName = 'ng-dev-kv'
 param sqlServerFqdn = 'ng-dev-sql.database.windows.net'
 param storageAccountName = 'ngdevstorage'
 param searchServiceName = 'ng-dev-search'
-// adminPassword is supplied at deploy time: --parameters adminPassword=$env:VM_ADMIN_PASSWORD
+// adminPassword is read from the VM_ADMIN_PASSWORD environment variable at deploy time.
 param adminPassword = readEnvironmentVariable('VM_ADMIN_PASSWORD', '')
 

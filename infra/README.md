@@ -13,7 +13,7 @@ Validate (no deployment or what-if has been run). Compile with `VM_ADMIN_PASSWOR
     az bicep build-params --file infra/dev.bicepparam --stdout > $null
     az bicep build-params --file infra/prod.bicepparam --stdout > $null
 
-For deployment, set `VM_ADMIN_PASSWORD` only in the deploying session and pass the `.bicepparam` file directly (e.g. `az deployment group create --parameters infra/prod.bicepparam`); never write or print the compiled parameters.
+For deployment, set `VM_ADMIN_PASSWORD` only in the deploying session and pass the `.bicepparam` file directly (e.g. `az deployment group create --resource-group <name> --parameters infra/prod.bicepparam`); never write or print the compiled parameters.
 
 Exposure: `webSourceCidr` (CIDR or service tag; empty disables the HTTP/HTTPS NSG rule) and `assignPublicIp` are set per environment in the `.bicepparam` files; restrict them as needed.
 
