@@ -13,6 +13,10 @@ param adminUsername string = 'galleryadmin'
 param adminPassword string
 param vnetAddressPrefix string = '10.20.0.0/16'
 param subnetAddressPrefix string = '10.20.1.0/24'
+@description('Source (CIDR or service tag, e.g. Internet) allowed to reach HTTP/HTTPS. Empty disables the web rule.')
+param webSourceCidr string = ''
+@description('Attach a public IP to each VM.')
+param assignPublicIp bool = false
 @description('CIDR allowed to reach RDP (3389). Empty disables the rule.')
 param rdpSourceCidr string = ''
 param windowsImageSku string = '2022-datacenter-azure-edition'
@@ -38,7 +42,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
   location: location
   tags: tags
   properties: {
-    securityRules: concat([
+    securityRules: concat(empty(webSourceCidr) ? [] : [
       {
         name: 'allow-http-https'
         properties: {
@@ -48,7 +52,7 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2023-11-01' = {
           protocol: 'Tcp'
           sourcePortRange: '*'
           destinationPortRanges: [ '80', '443' ]
-          sourceAddressPrefix: 'Internet'
+          sourceAddressPrefix: webSourceCidr
           destinationAddressPrefix: '*'
         }
       }
@@ -109,7 +113,7 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-resource pips 'Microsoft.Network/publicIPAddresses@2023-11-01' = [for i in range(0, vmCount): {
+resource pips 'Microsoft.Network/publicIPAddresses@2023-11-01' = [for i in range(0, vmCount): if (assignPublicIp) {
   name: '${prefix}-vm${i}-pip'
   location: location
   tags: tags
@@ -127,7 +131,7 @@ resource nics 'Microsoft.Network/networkInterfaces@2023-11-01' = [for i in range
         name: 'ipconfig1'
         properties: {
           subnet: { id: '${vnet.id}/subnets/web' }
-          publicIPAddress: { id: pips[i].id }
+          publicIPAddress: assignPublicIp ? { id: pips[i].id } : null
         }
       }
     ]
@@ -205,7 +209,7 @@ module kvAccess 'modules/kvAccess.bicep' = [for i in range(0, vmCount): {
 }]
 
 output vmNames array = [for i in range(0, vmCount): vms[i].name]
-output publicIps array = [for i in range(0, vmCount): pips[i].properties.ipAddress]
+output publicIps array = [for i in range(0, vmCount): assignPublicIp ? pips[i].properties.ipAddress : '']
 output principalIds array = [for i in range(0, vmCount): vms[i].identity.principalId]
 output appInsightsConnectionString string = appInsights.properties.ConnectionString
 output logAnalyticsWorkspaceId string = logs.id
@@ -215,3 +219,5 @@ output referencedResources object = {
   searchServiceName: searchServiceName
   keyVaultName: keyVaultName
 }
+
+

@@ -12,4 +12,10 @@ Validate (no deployment or what-if has been run):
     az bicep build-params --file infra/dev.bicepparam
     az bicep build-params --file infra/prod.bicepparam
 
-Deploy the application bits (web site content, jobs) separately into `C:\inetpub\NuGetGallery`.
+Exposure: `webSourceCidr` (CIDR or service tag; empty disables the HTTP/HTTPS NSG rule) and `assignPublicIp` are set per environment in the `.bicepparam` files; restrict them as needed.
+
+Prerequisites and handoff:
+- The existing Key Vault must use Azure RBAC authorization, and the deployer needs permission to create role assignments on it (e.g. User Access Administrator/Owner).
+- The boot script installs IIS, ASP.NET 4.x features and the IIS URL Rewrite module (required by the gallery's `Web.config`) and creates an HTTP (port 80) binding only. Serving the gallery, which requires SSL by default, needs a TLS certificate and HTTPS binding added separately.
+- Web content is deployed to `C:\inetpub\NuGetGallery`. Jobs are deployed separately (e.g. as scheduled tasks or services in their own directory), not into the web root.
+- Application Insights/data collection rules and instrumentation are not configured here.
