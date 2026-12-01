@@ -14,20 +14,28 @@ No application edits were made. Source revision: `8415738427c9768a275e8e32c9c583
 
 ## Findings
 
-The analyzer acknowledged 383 raw incidents, which the graph groups into 41 analyzer finding nodes. The 7 `Azure.Landing` nodes from enrichment bring the live total to 48. Counts are not summed across projects or scans.
+The analyzer acknowledged 383 raw incidents, which the graph groups into 41 analyzer finding nodes. Enrichment separately added 7 `Azure.Landing` proposal nodes, so the graph holds 48 nodes for this assessment. Counts are not summed across projects or scans.
 
-| Category | Nodes (incl. landing) | Required | Potential | Optional | Places |
+Analyzer finding nodes only (41 in total; the 7 `Azure.Landing` nodes are excluded and listed separately below):
+
+| Category | Analyzer nodes | Required | Potential | Optional | Places |
 |---|---|---|---|---|---|
-| hosting | 17 | 1 | 0 | 16 | 45 |
+| hosting | 10 | 1 | 0 | 9 | 30 |
 | other (HTTP/SMTP/connection) | 9 | 0 | 9 | 0 | 102 |
 | data | 7 | 0 | 0 | 7 | 30 |
 | identity | 7 | 1 | 2 | 4 | 86 |
 | storage | 7 | 0 | 6 | 1 | 102 |
 | logging | 1 | 0 | 0 | 1 | 1 |
 
+Landing proposals from enrichment are separate: 7 `Azure.Landing` nodes (graph category hosting, optional, 15 evidence places in total). They are recommendations, not analyzer findings.
+
 Significant rules and where they sit:
 
-- `IIS.0001` (the one required hosting item), `Scale.0001`, `Scale.0003`, `Connection.0001`, `Local.0007`, `Local.0012`, `Security.0004`, `Security.0103`, `Identity.0002` (the one required identity item) and `Logging.0102` are all in `NuGetGallery.csproj`.
+The project lists below give project ownership, not finding location, except where a file is named.
+
+- Owned by the `NuGetGallery` project only: `IIS.0001` (the one required hosting item), `Scale.0001`, `Scale.0003`, `Connection.0001`, `Local.0007`, `Local.0012`, `Security.0004`, `Security.0103`, `Identity.0002` (the one required identity item) and `Logging.0102`.
+  - `IIS.0001` and `Identity.0002` have file evidence in `src/NuGetGallery/Web.config`, without a reliable line.
+  - `Logging.0102` is located at `src/NuGetGallery/App_Start/DefaultDependenciesModule.cs:110` (analyzer-reported line; the logger configuration call is on line 111).
 - `Security.0002`/`0003` are in `NuGetGallery` and `GalleryTools`.
 - `Local.0003`/`0006` (local file system) are in `NuGetGallery` and `GalleryTools`. `Local.0003` is also in `VerifyMicrosoftPackage`.
 - `Database.0003` is in 7 projects: AccountDeleter, DatabaseMigrationTools, GalleryTools, GitHubVulnerabilities2Db, NuGet.Services.DatabaseMigration, NuGetGallery and VerifyGitHubVulnerabilities.
@@ -52,9 +60,9 @@ It is still a deployable web app. `src/NuGetGallery/NuGetGallery.csproj` lines 1
 
 These are `AppService.WebJob.Windows` proposals. The eight cited source references were verified against path, line and SHA-256 digest.
 
-- **Recurring or continuous jobs:** AccountDeleter, GitHubVulnerabilities2Db and GitHubVulnerabilities2V3. These suit scheduled or continuous WebJobs.
+- **Recurring or continuous jobs:** AccountDeleter, GitHubVulnerabilities2Db, GitHubVulnerabilities2V3 and VerifyGitHubVulnerabilities. These suit scheduled or continuous WebJobs. `src/VerifyGitHubVulnerabilities/README.md:3` describes VerifyGitHubVulnerabilities as a recurring monitoring job, and `src/VerifyGitHubVulnerabilities/Program.cs:13` calls `JobRunner.Run`, which keeps running unless given a once argument.
 - **RunOnce database migrator:** DatabaseMigrationTools. This is a one-shot run that could instead be a pipeline step.
-- **Operator-invoked tools:** GalleryTools, VerifyMicrosoftPackage and VerifyGitHubVulnerabilities. These are not recurring jobs, so a WebJob is a weak fit. A pipeline or VM-hosted tool may suit them better.
+- **Operator-invoked tools:** GalleryTools and VerifyMicrosoftPackage. These are not recurring jobs, so a WebJob is a weak fit. A pipeline or VM-hosted tool may suit them better.
 
 The WebJob choice is unverified. ACA cannot run net472. AKS.Windows is the alternative if WebJobs do not suit.
 
@@ -64,7 +72,28 @@ The 23 library projects (NuGet.Services.\*, NuGetGallery.Core, NuGetGallery.Serv
 
 ## Configuration inventory
 
-- Selected paths: `Web.config`, `Web.AppService.config`, `ApplicationInsights.config`, `App.config` and `app.config` files within the owning project directories. The enrichment receipt acknowledged five exact config paths and seven source evidence paths across eight projects. 12 files were inspected in total, including the `Program.cs` entry points.
+The enrichment receipt acknowledged 12 inspected files across eight projects: five configuration files and seven source evidence files.
+
+Configuration files (secret inventory):
+
+- `src/AccountDeleter/app.config`
+- `src/GalleryTools/App.config`
+- `src/NuGetGallery/ApplicationInsights.config`
+- `src/NuGetGallery/Web.AppService.config`
+- `src/NuGetGallery/Web.config`
+
+Source evidence files (landing proposals, not part of the secret inventory):
+
+- `src/AccountDeleter/Program.cs`
+- `src/DatabaseMigrationTools/Program.cs`
+- `src/GalleryTools/Program.cs`
+- `src/GitHubVulnerabilities2Db/Program.cs`
+- `src/GitHubVulnerabilities2v3/Program.cs`
+- `src/VerifyGitHubVulnerabilities/Program.cs`
+- `src/VerifyMicrosoftPackage/Program.cs`
+
+Results:
+
 - Positive secret observations: **0**.
 - Not inspected: `Web.Debug.config`, `Web.Release.config`, and the CatalogValidation and Validation `app.config` files. Zero observed secrets does not cover these files, and `no_observations` is not proof that none exist.
 
