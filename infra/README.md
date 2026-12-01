@@ -6,11 +6,14 @@ Provisions: VNet/NSG, VM(s) with system-assigned identity, public IP, Log Analyt
 
 Existing SQL, storage and search are referenced by parameter only. Placeholder values in `dev.bicepparam` / `prod.bicepparam` must be replaced with real names. No secrets are stored; `adminPassword` is read from the `VM_ADMIN_PASSWORD` environment variable.
 
-Validate (no deployment or what-if has been run):
+Validate (no deployment or what-if has been run). Compile with `VM_ADMIN_PASSWORD` unset and discard the output: `build-params` otherwise writes the password in plaintext to a local `.json` file (`secureString` does not protect generated parameter files). Generated `infra/*.json` files are git-ignored as a safeguard.
 
-    az bicep build --file infra/main.bicep
-    az bicep build-params --file infra/dev.bicepparam
-    az bicep build-params --file infra/prod.bicepparam
+    Remove-Item Env:VM_ADMIN_PASSWORD -ErrorAction SilentlyContinue
+    az bicep build --file infra/main.bicep --stdout > $null
+    az bicep build-params --file infra/dev.bicepparam --stdout > $null
+    az bicep build-params --file infra/prod.bicepparam --stdout > $null
+
+For deployment, set `VM_ADMIN_PASSWORD` only in the deploying session and pass the `.bicepparam` file directly (e.g. `az deployment group create --parameters infra/prod.bicepparam`); never write or print the compiled parameters.
 
 Exposure: `webSourceCidr` (CIDR or service tag; empty disables the HTTP/HTTPS NSG rule) and `assignPublicIp` are set per environment in the `.bicepparam` files; restrict them as needed.
 
