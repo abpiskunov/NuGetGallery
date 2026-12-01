@@ -76,6 +76,9 @@ var galleryContainers = [
   { name: 'uploads', isPublic: false }
   { name: 'revalidation', isPublic: false }
   { name: 'validation', isPublic: false }
+  // Read by CloudReportService, JsonAggregateStatsService and CloudDownloadCountService.
+  // Created empty; it is populated only by the statistics producer jobs.
+  { name: 'nuget-cdnstats', isPublic: false }
 ]
 
 // Gallery.AzureStorage.<Name>.ConnectionString settings from docs/AppServiceSettings.md.

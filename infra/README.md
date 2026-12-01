@@ -6,7 +6,10 @@ Deploys NuGetGallery to Azure App Service (Windows, net472 retained). No applica
 
 - App Service plan, web app (system-assigned identity, Always On, health check `/api/health-probe`) and a `staging` slot (own identity, same settings, `WEBSITE_SWAP_WARMUP_PING_PATH=/api/health-probe`).
 - Key Vault (RBAC); web app and slot identities get *Key Vault Secrets User*.
-- Gallery storage account with the containers named in `CoreConstants.Folders` (`packages`, `symbol-packages` and `v3-flatcontainer` are public-blob, as the app returns unsigned URIs for them; the account allows blob public access). During overlap the legacy and Azure hosts share one set of storage accounts, so point the `Gallery-AzureStorage-*` secrets at the existing accounts if you do not use this one, plus a separate job-guard storage account and `job-guard` container (see `job-guard.md`).
+- Gallery storage account with the containers named in `CoreConstants.Folders` (`packages`, `symbol-packages` and `v3-flatcontainer` are public-blob, as the app returns unsigned URIs for them; the account allows blob public access) plus a private, empty `nuget-cdnstats` container. Use it only for a fresh environment (e.g. dev) with no existing data.
+- A separate job-guard storage account and `job-guard` container (see `job-guard.md`).
+
+**Existing environments (overlap with the legacy host):** both hosts must use the same data. Point every `Gallery-AzureStorage-*` secret at the existing storage accounts the legacy host uses, not at the new gallery account. In particular, `Gallery-AzureStorage-Statistics-ConnectionString` and `-Alternate` must point at the account whose `nuget-cdnstats` container is already populated by the statistics jobs; the new account's `nuget-cdnstats` is empty, so pointing statistics at it would show no reports or download counts. Moving statistics to a new account requires first moving the data and repointing the statistics producer jobs, which is out of scope here.
 - Log Analytics and Application Insights.
 - App settings and `SQLAzure` connection strings named as in `docs/AppServiceSettings.md`.
 
