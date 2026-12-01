@@ -1,0 +1,50 @@
+# Azure migration assessment synthesis: NuGetGallery
+
+Target: `Any` (no agreed target). Source revision for all three scans: `8415738427c9768a275e8e32c9c583fd08c668fe` (checkout HEAD = origin/main, unchanged). No rescan and no application edits were made; evidence comes from the live graph (revision 5250) and the scan artifacts.
+
+## Scan receipts
+
+| Scan | Assessment | Status | Scan publication key (revision) | Enrichment | Units |
+|---|---|---|---|---|---|
+| A | assessment_01M8RYRFDRF7G11R90HYZE3V5M | completed, repo done | appcat-2673A6B0A10D68AB-c54b07f703fe434a8b3558e9526a08ab (5117) | completed (5 proposals) + no_observations for 6 config files | 12/12 |
+| B | assessment_01M8RZD3S78H03C6VCZ1KWV4NA | completed, repo done | appcat-2673A6B0A10D68AB-e3067c4da983480ea8b0e4706a4d6ab9 (5241) | completed, azure-enrichment-9a4e09d5...bea3ce (5242), 15 proposals | 15/15 |
+| C | assessment_01M8RYWPD71H4Y5ZNE1EGG8H7C | completed, repo done | appcat-2673A6B0A10D68AB-09df7787f424436488046bf004e41f9b (5180) | completed, azure-enrichment-77fc79e4...fed8c, 14 proposals | 15/15 |
+
+All three used target Any, source Solution and exact `projectPaths`; all findings are tagged Any. Every unit has partial inventory/findings coverage (analyzer's normal claim; absence is not resolution). Each assessment carries the warning "Invocation project enumeration is incomplete; absent projects were not withdrawn".
+
+Scan B's first assessment (assessment_01M8RYSAN8TJNPGVJEE6TFN6YS) was closed before it could be enriched. A fresh assessment was requested for the same units. The older publication `appcat-...-b23a981a...` still has 15 superseded landing nodes in the graph (`VirtualMachines.Windows` workloads). The landing lens returns 30 nodes for B. Filter by publication key `...e3067c4d...`; do not sum both runs.
+
+## Coverage map
+
+- Expected units: A 12 + B 15 + C 15 = 42 distinct project paths. The parent text says 41; the three scan scopes sum to 42 and are disjoint. A raw count finds 38 projects with `<OutputType>Exe|WinExe` under src/ and tools/; the scopes also include web-SDK and library-output deployables (Search.Web, NuGetGallery, NuGetCDNRedirect, SearchService.Core, Gallery.CredentialExpiration and others).
+- Observed/published units: 42/42, with no missing and no extra units (graph assessed-unit sets equal the bound scopes for all three).
+- Overlap: none between scans.
+- `NuGet.Services.Metadata.Catalog.Monitoring` (net472, no `OutputType`, no `Main` entry point, has a `PackageVersion`): confirmed to be a library. It is shared context and is correctly outside every scan.
+- Exclusions: libraries, tests and non-deployable shared projects are shared build context only.
+
+## Landing (current proposals only)
+
+- Scan A: 5 of 12 projects have proposals, all `AppService.Windows`: AccountDeleter, StatusAggregator, SearchService.Core (ASP.NET application), DatabaseMigrationTools, Gallery.Maintenance.
+- Scan A has no proposal for 7 projects. The per-scan report records publisher refusals for NuGetGallery and NuGetCDNRedirect (Library output type) and Gallery.CredentialExpiration (scope_mismatch). NuGetGallery.AppHost, NuGetGallery.AppHost.Tools, Microsoft.PackageManagement.Search.Web and GalleryTools also have none. The NuGetGallery web app and Search.Web are the key unresolved web workloads.
+- Scan B: 14 `AppService.Windows` (WebJob packaging, 7 Continuous and 7 Triggered) plus Ng as `VirtualMachines.Windows` (argument-dispatched jobs, local Log.txt at src/Ng/Program.cs:170).
+- Scan C: 14 of 15 `AppService.Windows`. One unit has no proposal; scan C's report indicates it is the AzureSqlConnectionTest diagnostic (console waits for a key at TestRunner.cs:66-67), but confirm.
+- Mixed destinations (App Service and VM) are intentional under `Any`, not a target conflict.
+
+## Secrets
+
+The `secrets` section returns 0 observations for A, B and C. This is not proof of no secrets. Bounded config inspection was minimal: A recorded `no_observations` for 6 config files (exact paths not retained in any receipt; 17 candidate config files are listed as unknown/uninspected in the scan-A report); B inspected 3 App.config files; C passed an explicitly empty config list.
+
+## Limitations
+
+- Partial analyzer coverage on all 42 units; no dependency or incident completeness certified.
+- Scan A's final `assessment_report_progress` (enrichment status message) was refused because the assessment had already closed; enrichment status is carried by the test report and the graph, not the lifecycle message.
+- Landing proposals are model proposals from entry-point/packaging evidence, not deployment fits; WebJob suitability (Always On, runtime limits, trigger schedules, storage guard) is not runtime-verified.
+- Citations and digests were verified by each scan's validation; synthesis did not re-read them.
+
+## Questions for migration planning
+
+1. Hosting for the NuGetGallery web app, CDN redirect, Search.Web and the AppHost/GalleryTools units: no landing proposal exists. Planning must choose from source evidence and raise `hosting-target` via ask_user if options materially differ.
+2. Ng: keep on a Windows VM or wrap each job argument as a WebJob?
+3. Gallery.CredentialExpiration: why scope_mismatch (Library output type), and where does it actually run?
+4. Confirm the one scan C project without a proposal (likely the SQL diagnostic) is non-deployable.
+5. All projects are net472 and the proposed targets are Windows-hosted; whether to retarget to .NET is a planning decision, not an analyzer requirement.
