@@ -12,7 +12,7 @@
 
 - 53: analyzer incidents counted in the `assess_appcat` receipt (before graph deduplication).
 - 24 `finding` nodes in the live graph: 17 analyzer findings (`assessor = appcat`, one per rule per project) plus 7 `Azure.Landing` evidence findings written by enrichment (one per landing proposal).
-- 70 `finding.at` place edges at graph revision 4606: 48 on the 17 analyzer findings and 22 on the 7 landing findings. Of the 22 landing places, 6 are stale citations left by the superseded publication (see "Composed landing view" below), so 16 belong to the current enrichment. 9 of the 14 projects are affected by at least one finding.
+- 72 `finding.at` edges at graph revision 4606: 50 on the 17 analyzer findings and 22 on the 7 landing findings. These collapse to 70 distinct finding/file/line places (48 analyzer + 22 landing) because Security.0103 has two column-level edges on each of `src/Ng/CommandHelpers.cs:115` and `:116`. Of the 22 landing places, 6 are stale citations left by the superseded publication (see "Composed landing view" below), so 16 belong to the current enrichment. 9 of the 14 projects are affected by at least one finding.
 - 17 analyzer findings by severity: 1 required, 6 potential, 10 optional. The 7 landing findings are optional and asserted, not analyzer output.
 
 ## Significant analyzer rules (live graph)
