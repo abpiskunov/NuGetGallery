@@ -16,7 +16,7 @@ Scan B's first assessment (assessment_01M8RYSAN8TJNPGVJEE6TFN6YS) was closed bef
 
 ## Coverage map
 
-- Expected units: A 12 + B 15 + C 15 = 42 distinct project paths. The parent text says 41; the three scan scopes sum to 42 and are disjoint. A raw count finds 38 projects with `<OutputType>Exe|WinExe` under src/ and tools/; the scopes also include web-SDK and library-output deployables (Search.Web, NuGetGallery, NuGetCDNRedirect, SearchService.Core, Gallery.CredentialExpiration and others).
+- Expected units: A 12 + B 15 + C 15 = 42 distinct project paths. The parent text says 41; the three scan scopes sum to 42 and are disjoint. A raw count finds 38 projects with `<OutputType>Exe|WinExe` under src/ and tools/; exactly four in-scope projects lack Exe output: NuGetGallery and NuGetCDNRedirect (web SDK), NuGet.Services.SearchService.Core, and Microsoft.PackageManagement.Search.Web. Search.Web is a net6.0 helper library (HostBuilderHelper.cs, StartupHelper.cs, no entry point), so it is a non-deployable unit within the expected inventory. Gallery.CredentialExpiration is OutputType Exe with Program.Main.
 - Observed/published units: 42/42, with no missing and no extra units (graph assessed-unit sets equal the bound scopes for all three).
 - Overlap: none between scans.
 - `NuGet.Services.Metadata.Catalog.Monitoring` (net472, no `OutputType`, no `Main` entry point, has a `PackageVersion`): confirmed to be a library. It is shared context and is correctly outside every scan.
@@ -25,9 +25,9 @@ Scan B's first assessment (assessment_01M8RYSAN8TJNPGVJEE6TFN6YS) was closed bef
 ## Landing (current proposals only)
 
 - Scan A: 5 of 12 projects have proposals, all `AppService.Windows`: AccountDeleter, StatusAggregator, SearchService.Core (ASP.NET application), DatabaseMigrationTools, Gallery.Maintenance.
-- Scan A has no proposal for 7 projects. The per-scan report records publisher refusals for NuGetGallery and NuGetCDNRedirect (Library output type) and Gallery.CredentialExpiration (scope_mismatch). NuGetGallery.AppHost, NuGetGallery.AppHost.Tools, Microsoft.PackageManagement.Search.Web and GalleryTools also have none. The NuGetGallery web app and Search.Web are the key unresolved web workloads.
+- Scan A has no proposal for 7 projects. The per-scan report records publisher refusals for NuGetGallery and NuGetCDNRedirect (Library output type) and Gallery.CredentialExpiration (a deployable Continuous WebJob refused with scope_mismatch; candidate AppService.Windows WebJob). NuGetGallery.AppHost, NuGetGallery.AppHost.Tools, Microsoft.PackageManagement.Search.Web and GalleryTools also have none. The NuGetGallery web app and CDN redirect are the key unresolved web workloads; Search.Web is a library with no entry point.
 - Scan B: 14 `AppService.Windows` (WebJob packaging, 7 Continuous and 7 Triggered) plus Ng as `VirtualMachines.Windows` (argument-dispatched jobs, local Log.txt at src/Ng/Program.cs:170).
-- Scan C: 14 of 15 `AppService.Windows`. One unit has no proposal; scan C's report indicates it is the AzureSqlConnectionTest diagnostic (console waits for a key at TestRunner.cs:66-67), but confirm.
+- Scan C: 14 of 15 `AppService.Windows`. One unit has no proposal; scan C's report indicates it is tools/AzureSqlConnectionTest (confirmed via azure.proposes edges; console waits for a key at TestRunner.cs:66-67), but confirm.
 - Mixed destinations (App Service and VM) are intentional under `Any`, not a target conflict.
 
 ## Secrets
@@ -43,8 +43,8 @@ The `secrets` section returns 0 observations for A, B and C. This is not proof o
 
 ## Questions for migration planning
 
-1. Hosting for the NuGetGallery web app, CDN redirect, Search.Web and the AppHost/GalleryTools units: no landing proposal exists. Planning must choose from source evidence and raise `hosting-target` via ask_user if options materially differ.
+1. Hosting for the NuGetGallery web app, CDN redirect and the AppHost/GalleryTools units (Search.Web is a library, not a hosting decision): no landing proposal exists. Planning must choose from source evidence and raise `hosting-target` via ask_user if options materially differ.
 2. Ng: keep on a Windows VM or wrap each job argument as a WebJob?
-3. Gallery.CredentialExpiration: why scope_mismatch (Library output type), and where does it actually run?
+3. Gallery.CredentialExpiration: it is OutputType Exe (Program.cs Main) and was refused with scope_mismatch as a Continuous WebJob; where does it actually run, and is AppService.Windows WebJob the right landing?
 4. Confirm the one scan C project without a proposal (likely the SQL diagnostic) is non-deployable.
 5. All projects are net472 and the proposed targets are Windows-hosted; whether to retarget to .NET is a planning decision, not an analyzer requirement.
