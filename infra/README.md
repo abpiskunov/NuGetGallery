@@ -1,0 +1,32 @@
+# NuGetGallery infrastructure (Bicep)
+
+Deploys NuGetGallery to Azure App Service (Windows, net472 retained). No application changes; behavior is unchanged.
+
+## What it creates
+
+- App Service plan, web app (system-assigned identity, Always On, health check `/api/health-probe`) and a `staging` slot (own identity, same settings, `WEBSITE_SWAP_WARMUP_PING_PATH=/api/health-probe`).
+- Key Vault (RBAC); web app and slot identities get *Key Vault Secrets User*.
+- Gallery storage account with the containers used by `Gallery.AzureStorage.*`, plus a separate job-guard storage account and `job-guard` container (see `job-guard.md`).
+- Log Analytics and Application Insights.
+- App settings and `SQLAzure` connection strings named as in `docs/AppServiceSettings.md`.
+
+## Secrets
+
+No secret values are committed. Secrets are Key Vault references; create these secrets in the vault after deployment (names are overridable via parameters):
+
+- SQL: `Gallery-SqlServer`, `Gallery-SupportRequestSqlServer`, `Gallery-ValidationSqlServer` (point at the same databases as the legacy host).
+- Machine key (same as legacy host): `Gallery-MachineKeyDecryptionKey`, `Gallery-MachineKeyValidationKey`.
+- Storage connection strings: `Gallery-AzureStorage-<Auditing|UserCertificates|Content|Errors|Packages|FlatContainer|Statistics|Uploads|Revalidation>-ConnectionString` and `Gallery-AzureStorage-Statistics-ConnectionString-Alternate`.
+
+Conditional settings (Service Bus, Auth, SMTP, ReCaptcha, etc.) are not set; pass non-secret ones through `additionalAppSettings`, and use Key Vault references for secret ones. The job-guard connection string for WebJobs is also supplied by the deployer from the job-guard account.
+
+## Usage
+
+Parameters per environment are in `parameters/` (`dev`, `staging`, `prod`). Replace the `example.org` site roots first.
+
+```
+az bicep build --file infra/main.bicep
+az deployment group create -g <rg> -p infra/parameters/dev.bicepparam
+```
+
+Azure SQL servers/databases, DNS/CDN and WebJob deployment are out of scope. Templates were validated with `bicep build` only, not deployed.
