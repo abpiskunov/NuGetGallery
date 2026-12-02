@@ -67,6 +67,15 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              # Install into the machine-wide dotnet root so the image's existing shared
+              # frameworks (Microsoft.NETCore.App and Microsoft.AspNetCore.App) stay
+              # resolvable for test projects that still target older runtimes.
+              - task: UseDotNet@2
+                displayName: Use .NET SDK from global.json
+                inputs:
+                  useGlobalJson: true
+                  workingDirectory: $(NuGetGalleryPath)
+                  installationPath: 'C:\Program Files\dotnet'
               - task: PowerShell@1
                 name: build
                 displayName: Build
@@ -103,6 +112,15 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              # Install into the machine-wide dotnet root so the image's existing shared
+              # frameworks (Microsoft.NETCore.App and Microsoft.AspNetCore.App) stay
+              # resolvable for test projects that still target older runtimes.
+              - task: UseDotNet@2
+                displayName: Use .NET SDK from global.json
+                inputs:
+                  useGlobalJson: true
+                  workingDirectory: $(NuGetGalleryPath)
+                  installationPath: 'C:\Program Files\dotnet'
               - task: PowerShell@1
                 name: build
                 displayName: Build
@@ -173,6 +191,15 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              # Install into the machine-wide dotnet root so the image's existing shared
+              # frameworks (Microsoft.NETCore.App and Microsoft.AspNetCore.App) stay
+              # resolvable for test projects that still target older runtimes.
+              - task: UseDotNet@2
+                displayName: Use .NET SDK from global.json
+                inputs:
+                  useGlobalJson: true
+                  workingDirectory: $(NuGetGalleryPath)
+                  installationPath: 'C:\Program Files\dotnet'
               - task: PowerShell@1
                 name: build
                 displayName: Build
@@ -209,6 +236,11 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              - task: UseDotNet@2
+                displayName: Use .NET SDK from global.json
+                inputs:
+                  useGlobalJson: true
+                  workingDirectory: $(NuGetGalleryPath)
               - task: PowerShell@1
                 name: build
                 displayName: Build Gallery
@@ -254,6 +286,11 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              - task: UseDotNet@2
+                displayName: Use .NET SDK from global.json
+                inputs:
+                  useGlobalJson: true
+                  workingDirectory: $(NuGetGalleryPath)
               - task: PowerShell@1
                 name: build_artifacts
                 displayName: Build
