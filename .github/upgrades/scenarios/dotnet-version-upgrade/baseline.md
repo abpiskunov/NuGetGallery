@@ -11,9 +11,9 @@ Target: .NET 10 (LTS). No TFM or project format was changed. Logs are kept in th
 
 | Entry point | Command | Result |
 |---|---|---|
-| NuGet.Server.Common.sln, NuGetGallery.sln, NuGet.Jobs.sln, NuGet.Jobs.FunctionalTests.sln | `build.ps1` | All four build and package. One step error: `Restoring solution packages` (nuget.exe install of `packages.config`, exit 1). It fails on the unchanged tree and is environmental. |
+| NuGet.Server.Common.sln, NuGetGallery.sln, NuGet.Jobs.sln, NuGet.Jobs.FunctionalTests.sln | `build.ps1` | All four build and package. One step error: `Restoring solution packages`. `nuget.exe install packages.config` completes; `nuget.exe restore NuGetGallery.sln` returns 1 because of NU1903 (HtmlSanitizer 9.0.892). It fails on the unchanged tree. |
 | Common, Gallery and Jobs tests | `test.ps1` | 54 projects pass. 2 fail (below). |
-| NuGetGallery.FunctionalTests.sln | `tests/Scripts/BuildGalleryFunctionalTests.ps1` | **Fails**. `dotnet restore` reports NU1903 (HtmlSanitizer 9.0.892, warning as error) on `src/NuGetGallery`. The AppHost pre-build msbuild step then fails with MSB3073. Build-only, suites not run. |
+| NuGetGallery.FunctionalTests.sln | `tests/Scripts/BuildGalleryFunctionalTests.ps1` | **Fails**. The outer `dotnet restore` completes. During `dotnet build`, the AppHost nested MSBuild restore raises NU1903 (HtmlSanitizer 9.0.892, warning as error) on `src/NuGetGallery`, which surfaces as MSB3073. Build-only, suites not run. |
 | NuGet.Jobs.FunctionalTests.sln | `dotnet restore` and `dotnet build -c Release` | 0 errors, 8 warnings. Suites not run (no environment). |
 | NuGetGallery.Aspire.slnx | `dotnet build` | **Fails** with the same NU1903 and MSB3073 as above. |
 
@@ -59,4 +59,4 @@ No regressions. No new failures.
 
 ## Notes for later waves
 - NU1903 (HtmlSanitizer 9.0.892) breaks `dotnet restore` of `src/NuGetGallery` because warnings are errors. It blocks the FunctionalTests and Aspire entry points. It needs a package bump or an audit suppression decision.
-- CI note: `UseDotNet` installs only the SDK. `NuGet.Services.SearchService.Core.Tests` still targets net8.0 and needs the .NET 8 runtime on the agent until that project is retargeted.
+- CI note: `UseDotNet` with useGlobalJson installs only SDK 10 and selects `Agent.ToolsDirectory/dotnet`. The test jobs therefore also install the .NET 8 runtime (`packageType: runtime`, 8.0.x). `NuGet.Services.SearchService.Core.Tests` (net8.0) also needs `Microsoft.AspNetCore.App` 8.0, which `UseDotNet` cannot install. Confirm on a clean agent that the Jobs test run finds it, or add an ASP.NET Core 8 runtime install before that project is retargeted. Release-trigger.yml now has a UseDotNet SDK 10 step too.

@@ -72,6 +72,11 @@ extends:
                 inputs:
                   useGlobalJson: true
                   workingDirectory: $(NuGetGalleryPath)
+              - task: UseDotNet@2
+                displayName: Use .NET 8 runtime for net8.0 test projects
+                inputs:
+                  packageType: runtime
+                  version: 8.0.x
               - task: PowerShell@1
                 name: build
                 displayName: Build
@@ -113,6 +118,11 @@ extends:
                 inputs:
                   useGlobalJson: true
                   workingDirectory: $(NuGetGalleryPath)
+              - task: UseDotNet@2
+                displayName: Use .NET 8 runtime for net8.0 test projects
+                inputs:
+                  packageType: runtime
+                  version: 8.0.x
               - task: PowerShell@1
                 name: build
                 displayName: Build
@@ -188,6 +198,11 @@ extends:
                 inputs:
                   useGlobalJson: true
                   workingDirectory: $(NuGetGalleryPath)
+              - task: UseDotNet@2
+                displayName: Use .NET 8 runtime for net8.0 test projects
+                inputs:
+                  packageType: runtime
+                  version: 8.0.x
               - task: PowerShell@1
                 name: build
                 displayName: Build
