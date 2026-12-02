@@ -67,16 +67,15 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              # Install into the machine-wide dotnet root so the image's existing shared
+              # frameworks (Microsoft.NETCore.App and Microsoft.AspNetCore.App) stay
+              # resolvable for test projects that still target older runtimes.
               - task: UseDotNet@2
                 displayName: Use .NET SDK from global.json
                 inputs:
                   useGlobalJson: true
                   workingDirectory: $(NuGetGalleryPath)
-              - task: UseDotNet@2
-                displayName: Use .NET 8 runtime for net8.0 test projects
-                inputs:
-                  packageType: runtime
-                  version: 8.0.x
+                  installationPath: 'C:\Program Files\dotnet'
               - task: PowerShell@1
                 name: build
                 displayName: Build
@@ -113,16 +112,15 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              # Install into the machine-wide dotnet root so the image's existing shared
+              # frameworks (Microsoft.NETCore.App and Microsoft.AspNetCore.App) stay
+              # resolvable for test projects that still target older runtimes.
               - task: UseDotNet@2
                 displayName: Use .NET SDK from global.json
                 inputs:
                   useGlobalJson: true
                   workingDirectory: $(NuGetGalleryPath)
-              - task: UseDotNet@2
-                displayName: Use .NET 8 runtime for net8.0 test projects
-                inputs:
-                  packageType: runtime
-                  version: 8.0.x
+                  installationPath: 'C:\Program Files\dotnet'
               - task: PowerShell@1
                 name: build
                 displayName: Build
@@ -193,16 +191,15 @@ extends:
                 clean: true
                 fetchTags: false
                 path: $(NuGetGalleryDirectory)
+              # Install into the machine-wide dotnet root so the image's existing shared
+              # frameworks (Microsoft.NETCore.App and Microsoft.AspNetCore.App) stay
+              # resolvable for test projects that still target older runtimes.
               - task: UseDotNet@2
                 displayName: Use .NET SDK from global.json
                 inputs:
                   useGlobalJson: true
                   workingDirectory: $(NuGetGalleryPath)
-              - task: UseDotNet@2
-                displayName: Use .NET 8 runtime for net8.0 test projects
-                inputs:
-                  packageType: runtime
-                  version: 8.0.x
+                  installationPath: 'C:\Program Files\dotnet'
               - task: PowerShell@1
                 name: build
                 displayName: Build

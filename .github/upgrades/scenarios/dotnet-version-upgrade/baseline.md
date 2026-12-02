@@ -11,7 +11,7 @@ Target: .NET 10 (LTS). No TFM or project format was changed. Logs are kept in th
 
 | Entry point | Command | Result |
 |---|---|---|
-| NuGet.Server.Common.sln, NuGetGallery.sln, NuGet.Jobs.sln, NuGet.Jobs.FunctionalTests.sln | `build.ps1` | All four build and package. One step error: `Restoring solution packages`. `nuget.exe install packages.config` completes; `nuget.exe restore NuGetGallery.sln` returns 1 because of NU1903 (HtmlSanitizer 9.0.892). It fails on the unchanged tree. |
+| NuGet.Server.Common.sln, NuGetGallery.sln, NuGet.Jobs.sln, NuGet.Jobs.FunctionalTests.sln | `build.ps1` | All four build and package. The `Restoring solution packages` step completes. One error, inside the `Building gallery solution` step: `nuget.exe restore NuGetGallery.sln` returns 1 because of NU1903 (HtmlSanitizer 9.0.892, warning as error). The step continues and finishes. It fails on the unchanged tree (`base-build.log` lines 8805-8958). |
 | Common, Gallery and Jobs tests | `test.ps1` | 54 projects pass. 2 fail (below). |
 | NuGetGallery.FunctionalTests.sln | `tests/Scripts/BuildGalleryFunctionalTests.ps1` | **Fails**. The outer `dotnet restore` completes. During `dotnet build`, the AppHost nested MSBuild restore raises NU1903 (HtmlSanitizer 9.0.892, warning as error) on `src/NuGetGallery`, which surfaces as MSB3073. Build-only, suites not run. |
 | NuGet.Jobs.FunctionalTests.sln | `dotnet restore` and `dotnet build -c Release` | 0 errors, 8 warnings. Suites not run (no environment). |
@@ -40,7 +40,9 @@ AcceptsAcceptableRepositoryCounterSignatures, AcceptsAcceptableRepositorySignatu
 ## Changes
 - `global.json`: 10.0.404, `rollForward` latestFeature, `allowPrerelease` false.
 - `NuGetGallery-CI.yml` and `NuGetGallery-CI-dnceng.yml`: a `UseDotNet@2` step with `useGlobalJson: true` (working directory `$(NuGetGalleryPath)`) after checkout, in every job that runs dotnet or msbuild. The StatsLogParser (Python) jobs are left alone. The agent images cannot be verified from the repo, so the SDK is installed explicitly.
-- `Release-trigger.yml`: **not changed**. It only calls the Azure DevOps REST API from PowerShell and never uses the .NET SDK. A UseDotNet step would add nothing.
+  - In the Common, Gallery and Jobs build-and-test jobs, the step also sets `installationPath: 'C:\Program Files\dotnet'`. The SDK 10 is then added beside the image's machine-wide shared frameworks, so the net8.0 test projects still resolve `Microsoft.NETCore.App` 8.0 and `Microsoft.AspNetCore.App` 8.0, the same way they did before the change. No runtime below 10 is pinned.
+  - The Aspire and artifacts jobs use the default tool cache. They run no net8.0 tests: the Aspire functional tests target net10.0.
+- `Release-trigger.yml`: a `UseDotNet@2` step (`packageType: sdk`, `version: 10.0.x`) is added before the trigger steps. The script only calls the Azure DevOps REST API, so the step only guarantees the agent has the target SDK.
 - Scripts (`build.ps1`, `build.shared.ps1`, `test.ps1`, `build/common.ps1`, `tests/Scripts/*`): no SDK or runtime version below 10 is pinned. No change was needed.
 - `Directory.Build.targets`: unchanged. `LangVersion` and `GenerateAssembly*Attribute=false` are kept.
 - `Directory.Packages.props`: **NetAnalyzers kept at 8.0.0, MicroBuild.Core kept at 0.3.0**.
@@ -50,7 +52,7 @@ AcceptsAcceptableRepositoryCounterSignatures, AcceptsAcceptableRepositorySignatu
 
 ## After the pin (SDK 10.0.404, latestFeature)
 Results match the baseline exactly:
-- `build.ps1`: the same four solutions build. The same single `Restoring solution packages` error appears.
+- `build.ps1`: the same four solutions build. The same single error appears: `nuget.exe restore NuGetGallery.sln` fails with NU1903 inside `Building gallery solution` (`post-build.log` lines 4570-4723).
 - `test.ps1`: the same 56 projects with identical pass/fail/skip counts. The same 68 failures (`diff` of the failing test names is empty).
 - NuGetGallery.FunctionalTests.sln and NuGetGallery.Aspire.slnx: the same NU1903 and MSB3073 failures.
 - NuGet.Jobs.FunctionalTests.sln: 0 errors, 8 warnings.
@@ -59,4 +61,4 @@ No regressions. No new failures.
 
 ## Notes for later waves
 - NU1903 (HtmlSanitizer 9.0.892) breaks `dotnet restore` of `src/NuGetGallery` because warnings are errors. It blocks the FunctionalTests and Aspire entry points. It needs a package bump or an audit suppression decision.
-- CI note: `UseDotNet` with useGlobalJson installs only SDK 10 and selects `Agent.ToolsDirectory/dotnet`. The test jobs therefore also install the .NET 8 runtime (`packageType: runtime`, 8.0.x). `NuGet.Services.SearchService.Core.Tests` (net8.0) also needs `Microsoft.AspNetCore.App` 8.0, which `UseDotNet` cannot install. Confirm on a clean agent that the Jobs test run finds it, or add an ASP.NET Core 8 runtime install before that project is retargeted. Release-trigger.yml now has a UseDotNet SDK 10 step too.
+- CI note: by default, `UseDotNet` installs into `Agent.ToolsDirectory/dotnet` and makes it the only dotnet root. .NET 7+ hosts do not fall back to the machine-wide install, so the net8.0 test projects would lose their .NET 8 shared frameworks. `NuGet.Services.SearchService.Core.Tests` needs `Microsoft.AspNetCore.App` 8.0. The three test jobs therefore install the SDK into `C:\Program Files\dotnet`, where the image's 8.0 runtimes already are. This assumes the hosted Windows agents can write to that folder (they run as administrator). It is not verified on a clean agent from this repo. Locally, SDK 10.0.404 and the 8.0 and 10.0 shared frameworks share that root, and all 110 SearchService.Core tests pass. Once the last net8.0 test project is retargeted, `installationPath` can be dropped.
