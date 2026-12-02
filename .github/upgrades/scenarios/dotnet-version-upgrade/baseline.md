@@ -1,0 +1,62 @@
+# W1 baseline and SDK pin (commit 8415738)
+
+Target: .NET 10 (LTS). No TFM or project format was changed. Logs are kept in the run `artifacts/` directory (`base-*.log` before, `post-*.log` after).
+
+## Environment
+- Local SDKs: 8.0.428, 10.0.203/300/302/404, 11.0.100-rc.1. 8.0.318 (the old pin) is not installed.
+- Before: `global.json` was `8.0.318` + `latestMajor`, so `dotnet --version` resolved to **10.0.404**. The baseline already ran on the 10 SDK.
+- After: `global.json` is `10.0.404` + `latestFeature`, `allowPrerelease` false. `dotnet --version` is 10.0.404.
+
+## Baseline (unchanged tree)
+
+| Entry point | Command | Result |
+|---|---|---|
+| NuGet.Server.Common.sln, NuGetGallery.sln, NuGet.Jobs.sln, NuGet.Jobs.FunctionalTests.sln | `build.ps1` | All four build and package. One step error: `Restoring solution packages` (nuget.exe install of `packages.config`, exit 1). It fails on the unchanged tree and is environmental. |
+| Common, Gallery and Jobs tests | `test.ps1` | 54 projects pass. 2 fail (below). |
+| NuGetGallery.FunctionalTests.sln | `tests/Scripts/BuildGalleryFunctionalTests.ps1` | **Fails**. `dotnet restore` reports NU1903 (HtmlSanitizer 9.0.892, warning as error) on `src/NuGetGallery`. The AppHost pre-build msbuild step then fails with MSB3073. Build-only, suites not run. |
+| NuGet.Jobs.FunctionalTests.sln | `dotnet restore` and `dotnet build -c Release` | 0 errors, 8 warnings. Suites not run (no environment). |
+| NuGetGallery.Aspire.slnx | `dotnet build` | **Fails** with the same NU1903 and MSB3073 as above. |
+
+Functional suites (RunAspireFunctionalTests.ps1, RunAzureSearchFunctionalTests.ps1, and so on) were not run: they need Azure, SQL or Aspire environments. They are **not run (build-only)**, not passed.
+
+### Test results, `test.ps1`
+Every test project passes except two. Notable counts:
+- NuGetGallery.Facts 11081 passed, 2 skipped.
+- NuGetGallery.Core.Facts 1157 passed, 19 skipped.
+- NuGet.Services.Configuration.Tests 154 passed, 1 skipped.
+- Validation.Common.Job.Tests 100 passed, 7 skipped.
+- Validation.Orchestrator.Tests 613 passed, 1 skipped.
+- NuGet.Services.SearchService.Core.Tests (net8.0) 110 passed.
+
+**Pre-existing failures** (68 results). Both projects are certificate and signature integration tests. They need online revocation checks or trusted test certificates, which this machine does not provide.
+
+`Validation.PackageSigning.ProcessSignature.Tests` (49 failed, 75 passed, 2 skipped), class `SignatureValidatorIntegrationTests`:
+AcceptsAcceptableRepositoryCounterSignatures, AcceptsAcceptableRepositorySignatures, AcceptsAuthorSignatureWithIncorrectTimestampAuthorityCertificateHash, AcceptsExpiredAuthorSigningCertificate, AcceptsExpiredRepositorySigningCertificate, AcceptsRepositoryCounterSignatureWithExpiredSigningCertificate, AcceptsRepositoryCounterSignatureWithIncorrectTimestampAuthorityCertificateHash, AcceptsRepositorySignatureWithIncorrectTimestampAuthorityCertificateHash, AcceptsTrustedSigningCertificateWithUnavailableRevocation, AcceptsTrustedTimestampingCertificateWithUnavailableRevocation, AcceptsValidSignedPackage, RejectInvalidSignatureContentVersion, RejectsAuthorCounterSignatures, RejectsInvalidSignatureContent, RejectsInvalidSignedCms, RejectsMultipleSignatures, RejectsMutuallyExclusiveCounterSignaturesCommitmentTypes (both theory rows), RejectsNonAuthorSignature, RejectsPackageWithAddedFile, RejectsPackageWithModifiedFile, RejectsUntrustedTimestampingCertificate, RejectsZip64Packages, StripsRepositoryCounterSignatureWithNoTimestamp, StripsRepositoryCounterSignatureWithUnallowedRepositoryUrl, StripsRepositoryCounterSignatureWithUnallowedSigningCertificate, StripsRepositoryCounterSignatureWithUntrustedSigningCertificate, StripsRepositoryCounterSignatureWithUntrustedTimestamp, StripsRepositorySignatureWithNoTimestamp, StripsRepositorySignatureWithUnallowedRepositoryUrl, StripsRepositorySignatureWithUnallowedSigningCertificate, StripsRepositorySignatureWithUntrustedSigningCertificate, StripsRepositorySignatureWithUntrustedTimestamp, WhenRepositoryCounterSignatureIsTampered_{RejectsAtIngestion, ThrowsOnRevalidate}, WhenRepositoryCounterSignatureWithRevokedSigningCertificate_{StripsAtIngestion, ThrowsOnRevalidate}, WhenRepositoryCounterSignatureWithRevokedTimestampingCertificate_{StripsAtIngestion, ThrowsOnRevalidate}, WhenRepositoryCounterSigned_{AcceptsTrustedSigningCertificateWithUnavailableRevocation, AcceptsTrustedTimestampingCertificateWithUnavailableRevocation, RejectsUntrustedSigningCertificate, RejectsUntrustedTimestampingCertificate}, WhenRepositorySignatureIsTampered_{StripsAtIngestion, ThrowsOnRevalidate}, WhenRepositorySignatureWithRevokedSigningCertificate_{StripsAtIngestion, ThrowsOnRevalidate}, WhenRepositorySignatureWithRevokedTimestampingCertificate_{StripsAtIngestion, ThrowsOnRevalidate}.
+
+`Validation.PackageSigning.ValidateCertificate.Tests` (19 failed, 98 passed):
+- `CertificateValidationMessageHandlerIntegrationTests`: ValidateSigningCertificate (5 theory rows) and ValidateTimestampingCertificate.
+- `OnlineCertificateVerifierIntegrationTests`: ExpiredAndRevokedEndCertificate, ExpiredEndCertificate, PartialChainAndRevokedEndCertificate, PartialChainButIntermediateCertificateIsProvided, PartialChainEndCertificate, RevokedEndCertificate, RevokedParentCertificate, UnknownCertificate, ValidCodeSigningCertificate, ValidCodeSigningCertificateFailsAsTimestampingCertificate, ValidTimestampingCertificate, ValidTimestampingCertificateFailsAsSigningCertificate, WeakSignatureParentCertificate.
+
+## Changes
+- `global.json`: 10.0.404, `rollForward` latestFeature, `allowPrerelease` false.
+- `NuGetGallery-CI.yml` and `NuGetGallery-CI-dnceng.yml`: a `UseDotNet@2` step with `useGlobalJson: true` (working directory `$(NuGetGalleryPath)`) after checkout, in every job that runs dotnet or msbuild. The StatsLogParser (Python) jobs are left alone. The agent images cannot be verified from the repo, so the SDK is installed explicitly.
+- `Release-trigger.yml`: **not changed**. It only calls the Azure DevOps REST API from PowerShell and never uses the .NET SDK. A UseDotNet step would add nothing.
+- Scripts (`build.ps1`, `build.shared.ps1`, `test.ps1`, `build/common.ps1`, `tests/Scripts/*`): no SDK or runtime version below 10 is pinned. No change was needed.
+- `Directory.Build.targets`: unchanged. `LangVersion` and `GenerateAssembly*Attribute=false` are kept.
+- `Directory.Packages.props`: **NetAnalyzers kept at 8.0.0, MicroBuild.Core kept at 0.3.0**.
+  - Trial with NetAnalyzers 10.0.100: the gallery build fails with new rule CA2022 (inexact `FileStream.Read`) at `src/NuGetGallery/Services/SymbolPackageService.cs(206,17)`. The repo treats analyzer diagnostics as errors.
+  - Fixing it needs a source change, which is out of scope for W1. The 10 SDK ships its own built-in analyzers, so 8.0.0 builds fine.
+  - Log: `trial-netanalyzers10-build.log`. Revisit the bump in a later wave together with the CA2022 fix.
+
+## After the pin (SDK 10.0.404, latestFeature)
+Results match the baseline exactly:
+- `build.ps1`: the same four solutions build. The same single `Restoring solution packages` error appears.
+- `test.ps1`: the same 56 projects with identical pass/fail/skip counts. The same 68 failures (`diff` of the failing test names is empty).
+- NuGetGallery.FunctionalTests.sln and NuGetGallery.Aspire.slnx: the same NU1903 and MSB3073 failures.
+- NuGet.Jobs.FunctionalTests.sln: 0 errors, 8 warnings.
+
+No regressions. No new failures.
+
+## Notes for later waves
+- NU1903 (HtmlSanitizer 9.0.892) breaks `dotnet restore` of `src/NuGetGallery` because warnings are errors. It blocks the FunctionalTests and Aspire entry points. It needs a package bump or an audit suppression decision.
+- CI note: `UseDotNet` installs only the SDK. `NuGet.Services.SearchService.Core.Tests` still targets net8.0 and needs the .NET 8 runtime on the agent until that project is retargeted.
