@@ -1,13 +1,14 @@
 # NuGetGallery .NET 10 upgrade: project-to-wave mapping
 
-Task tsk_01M9BJSX9MKPJAGYZXCPDWHM0F (upgrade planning Stage). Target: .NET 10 (LTS, `net10.0`). Source: synthesis Task tsk_01M9BK689X3NRJF9PE5BYDTE8F, report art_01M9BNCK9V3CKWE2WA4FTZCPQ9, commit 8415738427. Scan assessments: assessment_01M9BK79N9ZXK6Q62CPRYBBCA7, assessment_01M9BK7JSZ8EDGRE3GRF1B7JBF, assessment_01M9BK7WJY2Z0CC9A8SPGTRFZQ, assessment_01M9BKC2WZW0GKSWA0KCM26W97, assessment_01M9BKK1KWGPNJ57E9GK6FSEQD, assessment_01M9BKKJ1JK0Y5K1SM5WZTSVMF. Spec: art_01M9BNYZEEC0G3ADH5Z2VCB31S (this Stage), parent spec art_01M9BJNS66H15BN6X49N5C6NHK.
+Task tsk_01M9BJSX9MKPJAGYZXCPDWHM0F (upgrade planning Stage). Target: .NET 10 (LTS, `net10.0`). Source: synthesis Task tsk_01M9BK689X3NRJF9PE5BYDTE8F, report art_01M9BNCK9V3CKWE2WA4FTZCPQ9, commit 8415738427. Scan assessments: assessment_01M9BK79N9ZXK6Q62CPRYBBCA7, assessment_01M9BK7JSZ8EDGRE3GRF1B7JBF, assessment_01M9BK7WJY2Z0CC9A8SPGTRFZQ, assessment_01M9BKC2WZW0GKSWA0KCM26W97, assessment_01M9BKK1KWGPNJ57E9GK6FSEQD, assessment_01M9BKKJ1JK0Y5K1SM5WZTSVMF. Spec: art_01M9BNYZEEC0G3ADH5Z2VCB31S (this Stage), parent spec art_01M9BJNS66H15BN6X49N5C6NHK. User decisions: pinned note not_01M9BP2ZR412R5D9B1ZEKTDT8C ("NuGetGallery .NET 10 decisions").
 
 ## Verification
 
 - Projects: 143 of 143 `git ls-files "*.csproj"` paths assigned, 0 missing, 0 duplicated. `src/Stats.Warehouse/Stats.Warehouse.sqlproj` (SSDT) is not a .NET project and is not counted.
 - Ordering: all 258 `ProjectReference` edges were checked; for every edge the referenced project is in the same wave or in a transitive `dependsOnOrdinals` prerequisite of the referencing project's wave. 0 violations.
-- Aspire: `NuGetGallery.AppHost` references Ng, Catalog2Registration, Catalog2AzureSearch, Db2AzureSearch, Auxiliary2AzureSearch and SearchService.Core as Aspire project resources (launched, not compiled against). They are marked "Aspire" below; their waves are prerequisites of the AppHost wave anyway.
-- Transitional = "keeps legacy target": the project is referenced by a project in a later wave, so under `multi-target-policy` it keeps `net472` (or `netstandard2.0`) next to `net10.0` until Wave 6 removes it. Aspire-only references do not require it.
+- Aspire: `NuGetGallery.AppHost` references Ng, Catalog2Registration, Catalog2AzureSearch, Db2AzureSearch, Auxiliary2AzureSearch and SearchService.Core as Aspire project resources (launched, not compiled against). They are marked below; their waves are prerequisites of the AppHost wave anyway.
+- Transitional: the project is referenced by a project in a later wave, so under `multi-target-policy` it keeps `net472` (or `netstandard2.0`) next to `net10.0` until Wave 6 removes it. Aspire-only references do not require it.
+- Recorded exception (note not_01M9BP2ZR412R5D9B1ZEKTDT8C): the classic NuGetGallery host may stay on net472 while the SystemWebAdapters + YARP port is in progress; the "no net4x" check lists it as an explicit exception until the port is done, and Wave 6 then keeps net472 only on libraries it still consumes.
 
 ## Waves and edges (plan ordinals)
 
@@ -18,18 +19,18 @@ Task tsk_01M9BJSX9MKPJAGYZXCPDWHM0F (upgrade planning Stage). Target: .NET 10 (L
 | 2 | S3 EF6 6.5 + Microsoft.Data.SqlClient (decision spike, read_only) | none | 0 |
 | 3 | Wave 0 - build foundation | none | 2 |
 | 4 | Wave 1 - leaf libraries | 3 (Wave 0), 2 (S3 EF6 6.5 + Microsoft.Data.SqlClient) | 41 |
-| 5 | Wave 2 - core mid libraries and shared test helpers | 4 (Wave 1), 0 (S1 legacy-package-replacements), 2 (S3 EF6 6.5 + Microsoft.Data.SqlClient) | 14 |
-| 6 | Wave 3a - Gallery services library and Gallery-side jobs | 5 (Wave 2), 0 (S1 legacy-package-replacements), 1 (S2 SystemWebAdapters + YARP feasibility) | 15 |
+| 5 | Wave 2 - mid libraries (NuGetGallery.Core/Services, Catalog, Jobs.Common, Validation.Common.Job) and shared test helpers | 4 (Wave 1), 0 (S1 legacy-package-replacements), 1 (S2 SystemWebAdapters + YARP feasibility), 2 (S3 EF6 6.5 + Microsoft.Data.SqlClient) | 16 |
+| 6 | Wave 3a - Gallery-side jobs | 5 (Wave 2), 0 (S1 legacy-package-replacements) | 14 |
 | 7 | Wave 3b - Stats, storage and monitoring jobs | 5 (Wave 2), 0 (S1 legacy-package-replacements) | 14 |
 | 8 | Wave 3c - validation pipeline | 5 (Wave 2), 0 (S1 legacy-package-replacements) | 20 |
-| 9 | Wave 3d - catalog and search ingestion pipeline | 5 (Wave 2), 0 (S1 legacy-package-replacements) | 17 |
+| 9 | Wave 3d - catalog and search ingestion jobs (incl. AzureSearch library) | 5 (Wave 2), 0 (S1 legacy-package-replacements) | 16 |
 | 10 | Wave 4 - search service | 9 (Wave 3d) | 5 |
 | 11 | Wave 5a - NuGetCDNRedirect port | 3 (Wave 0) | 1 |
-| 12 | Wave 5b - NuGetGallery host, Gallery tools and Aspire AppHost | 6 (Wave 3a), 10 (Wave 4), 0 (S1 legacy-package-replacements), 1 (S2 SystemWebAdapters + YARP feasibility), 2 (S3 EF6 6.5 + Microsoft.Data.SqlClient) | 14 |
-| 13 | Wave 6 - consolidation (drop transitional net472/netstandard targets) | 12 (Wave 5b), 7 (Wave 3b), 8 (Wave 3c) | 0 |
+| 12 | Wave 5b - NuGetGallery host, Gallery tools and Aspire AppHost | 5 (Wave 2), 6 (Wave 3a), 10 (Wave 4), 11 (Wave 5a), 0 (S1 legacy-package-replacements), 1 (S2 SystemWebAdapters + YARP feasibility), 2 (S3 EF6 6.5 + Microsoft.Data.SqlClient) | 14 |
+| 13 | Wave 6 - consolidation (drop transitional net472/netstandard targets) | 12 (Wave 5b), 6 (Wave 3a), 7 (Wave 3b), 8 (Wave 3c) | 0 |
 | 14 | Final validation | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 | 0 |
 
-Wave 6 owns no project of its own: it edits the TargetFrameworks of the transitional projects listed below once their last net472 consumer has moved.
+Wave 0 also makes `tools/Seed-FunctionalTestData.ps1` independent of the GalleryTools target framework (today it hard-codes `net472`); Wave 5b verifies it after GalleryTools moves. Wave 6 owns no project of its own: it edits the TargetFrameworks of the transitional projects listed below once their last net472 consumer has moved.
 
 ## Wave 0 - build foundation (ordinal 3)
 
@@ -42,73 +43,74 @@ Wave 6 owns no project of its own: it edits the TargetFrameworks of the transiti
 
 | Project | TFM today | Transitional | Notes |
 |---|---|---|---|
-| src/NuGet.Protocol.Catalog/NuGet.Protocol.Catalog.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (w3d), Monitoring.PackageLag (w3b) |
-| tests/NuGet.Protocol.Catalog.Tests/NuGet.Protocol.Catalog.Tests.csproj | net472 | yes | later-wave consumers: NuGet.Services.V3.Tests (w3d) |
+| src/NuGet.Protocol.Catalog/NuGet.Protocol.Catalog.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (Wave 2), Monitoring.PackageLag (Wave 3b) |
+| tests/NuGet.Protocol.Catalog.Tests/NuGet.Protocol.Catalog.Tests.csproj | net472 | yes | later-wave consumers: NuGet.Services.V3.Tests (Wave 3d) |
 | src/NuGet.Services.Build/NuGet.Services.Build.csproj | net472 | no |  |
 | tests/NuGet.Services.Build.Tests/NuGet.Services.Build.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Contracts/NuGet.Services.Contracts.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (w5b) |
+| src/NuGet.Services.Contracts/NuGet.Services.Contracts.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Contracts.Tests/NuGet.Services.Contracts.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Entities/NuGet.Services.Entities.csproj | net472;netstandard2.1 | yes | later-wave consumers: NuGetGallery.Core (w2), NuGetGallery (w5b) |
+| src/NuGet.Services.Entities/NuGet.Services.Entities.csproj | net472;netstandard2.1 | yes | later-wave consumers: NuGetGallery.Core (Wave 2), NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Entities.Tests/NuGet.Services.Entities.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.FeatureFlags/NuGet.Services.FeatureFlags.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Jobs.Common (w2), NuGetGallery.Core (w2), NuGetGallery (w5b) |
+| src/NuGet.Services.FeatureFlags/NuGet.Services.FeatureFlags.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Jobs.Common (Wave 2), NuGetGallery.Core (Wave 2), NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.FeatureFlags.Tests/NuGet.Services.FeatureFlags.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Incidents/NuGet.Services.Incidents.csproj | net472;netstandard2.0 | yes | later-wave consumers: StatusAggregator (w3b) |
-| src/NuGet.Services.KeyVault/NuGet.Services.KeyVault.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (w5b), SplitLargeFiles (w3c) |
+| src/NuGet.Services.Incidents/NuGet.Services.Incidents.csproj | net472;netstandard2.0 | yes | later-wave consumers: StatusAggregator (Wave 3b) |
+| src/NuGet.Services.KeyVault/NuGet.Services.KeyVault.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (Wave 5b), SplitLargeFiles (Wave 3c) |
 | tests/NuGet.Services.KeyVault.Tests/NuGet.Services.KeyVault.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Licenses/NuGet.Services.Licenses.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (w5b) |
+| src/NuGet.Services.Licenses/NuGet.Services.Licenses.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Licenses.Tests/NuGet.Services.Licenses.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Status/NuGet.Services.Status.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Revalidate (w3c) |
+| src/NuGet.Services.Status/NuGet.Services.Status.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Revalidate (Wave 3c) |
 | tests/NuGet.Services.Status.Tests/NuGet.Services.Status.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Storage/NuGet.Services.Storage.csproj | net472;netstandard2.1 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (w3d), Gallery.CredentialExpiration (w3a), Ng (w3d), NuGet.Jobs.Common (w2), NuGet.Services.Metadata.Catalog.Monitoring (w3d), Stats.PostProcessReports (w3b), Validation.Common.Job (w2) |
+| src/NuGet.Services.Storage/NuGet.Services.Storage.csproj | net472;netstandard2.1 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (Wave 2), Gallery.CredentialExpiration (Wave 3a), Ng (Wave 3d), NuGet.Jobs.Common (Wave 2), NuGet.Services.Metadata.Catalog.Monitoring (Wave 3d), Stats.PostProcessReports (Wave 3b), Validation.Common.Job (Wave 2) |
 | tests/NuGet.Services.Storage.Tests/NuGet.Services.Storage.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Configuration/NuGet.Services.Configuration.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (w3d), NuGet.Jobs.Common (w2), NuGetGallery.Services (w3a), NuGetGallery (w5b), NuGet.Services.AzureSearch.FunctionalTests (w4), NuGetGallery.FunctionalTests.Core (w5b) |
+| src/NuGet.Services.Configuration/NuGet.Services.Configuration.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (Wave 2), NuGet.Jobs.Common (Wave 2), NuGetGallery.Services (Wave 2), NuGetGallery (Wave 5b), NuGet.Services.AzureSearch.FunctionalTests (Wave 4), NuGetGallery.FunctionalTests.Core (Wave 5b) |
 | tests/NuGet.Services.Configuration.Tests/NuGet.Services.Configuration.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Cursor/NuGet.Services.Cursor.csproj | net472 | yes | later-wave consumers: GitHubVulnerabilities2Db (w5b), GitHubVulnerabilities2V3 (w3a), NuGet.Services.GitHub (w3a), PackageHash (w3c), UpdateBlobProperties (w3c) |
+| src/NuGet.Services.Cursor/NuGet.Services.Cursor.csproj | net472 | yes | later-wave consumers: GitHubVulnerabilities2Db (Wave 5b), GitHubVulnerabilities2V3 (Wave 3a), NuGet.Services.GitHub (Wave 3a), PackageHash (Wave 3c), UpdateBlobProperties (Wave 3c) |
 | tests/NuGet.Services.Cursor.Tests/NuGet.Services.Cursor.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Logging/NuGet.Services.Logging.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (w3d), NuGet.Jobs.Common (w2), NuGetGallery.Services (w3a), NuGetGallery (w5b) |
+| src/NuGet.Services.Logging/NuGet.Services.Logging.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (Wave 2), NuGet.Jobs.Common (Wave 2), NuGetGallery.Services (Wave 2), NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Logging.Tests/NuGet.Services.Logging.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.ServiceBus/NuGet.Services.ServiceBus.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (w5b), Validation.Common.Job (w2) |
+| src/NuGet.Services.ServiceBus/NuGet.Services.ServiceBus.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (Wave 5b), Validation.Common.Job (Wave 2) |
 | tests/NuGet.Services.ServiceBus.Tests/NuGet.Services.ServiceBus.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Sql/NuGet.Services.Sql.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (w3d), NuGet.Jobs.Common (w2), NuGetGallery (w5b) |
+| src/NuGet.Services.Sql/NuGet.Services.Sql.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (Wave 2), NuGet.Jobs.Common (Wave 2), NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Sql.Tests/NuGet.Services.Sql.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Status.Table/NuGet.Services.Status.Table.csproj | net472;netstandard2.0 | yes | later-wave consumers: StatusAggregator (w3b) |
-| src/NuGet.Services.Validation.Issues/NuGet.Services.Validation.Issues.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery.Core (w2), NuGetGallery (w5b) |
+| src/NuGet.Services.Status.Table/NuGet.Services.Status.Table.csproj | net472;netstandard2.0 | yes | later-wave consumers: StatusAggregator (Wave 3b) |
+| src/NuGet.Services.Validation.Issues/NuGet.Services.Validation.Issues.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery.Core (Wave 2), NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Validation.Issues.Tests/NuGet.Services.Validation.Issues.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Messaging/NuGet.Services.Messaging.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Messaging.Email (w2), NuGetGallery (w5b), NuGet.Services.Messaging.Email.Tests (w2) |
+| src/NuGet.Services.Messaging/NuGet.Services.Messaging.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Messaging.Email (Wave 2), NuGetGallery (Wave 5b), NuGet.Services.Messaging.Email.Tests (Wave 2) |
 | tests/NuGet.Services.Messaging.Tests/NuGet.Services.Messaging.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.Validation/NuGet.Services.Validation.csproj | net472;netstandard2.1 | yes | later-wave consumers: DatabaseMigrationTools (w5b), NuGet.Services.CatalogValidation (w2), NuGet.Services.Testing.Entities (w2), NuGetGallery.Core (w2), NuGetGallery (w5b) |
+| src/NuGet.Services.Validation/NuGet.Services.Validation.csproj | net472;netstandard2.1 | yes | later-wave consumers: DatabaseMigrationTools (Wave 5b), NuGet.Services.CatalogValidation (Wave 2), NuGet.Services.Testing.Entities (Wave 2), NuGetGallery.Core (Wave 2), NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Validation.Tests/NuGet.Services.Validation.Tests.csproj | net472 | no |  |
-| src/Validation.ContentScan.Core/Validation.ContentScan.Core.csproj | net472 | yes | later-wave consumers: NuGet.Services.Validation.Orchestrator (w3c) |
-| src/Validation.ScanAndSign.Core/Validation.ScanAndSign.Core.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Validation.Orchestrator (w3c) |
-| src/Stats.AzureCdnLogs.Common/Stats.AzureCdnLogs.Common.csproj | net472 | yes | later-wave consumers: Stats.CDNLogsSanitizer (w3b), Stats.CollectAzureChinaCDNLogs (w3b), Stats.CreateAzureCdnWarehouseReports (w3b) |
+| src/Validation.ContentScan.Core/Validation.ContentScan.Core.csproj | net472 | yes | later-wave consumers: NuGet.Services.Validation.Orchestrator (Wave 3c) |
+| src/Validation.ScanAndSign.Core/Validation.ScanAndSign.Core.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGet.Services.Validation.Orchestrator (Wave 3c) |
+| src/Stats.AzureCdnLogs.Common/Stats.AzureCdnLogs.Common.csproj | net472 | yes | later-wave consumers: Stats.CDNLogsSanitizer (Wave 3b), Stats.CollectAzureChinaCDNLogs (Wave 3b), Stats.CreateAzureCdnWarehouseReports (Wave 3b) |
 | tests/Tests.Stats.AzureCdnLogs.Common/Tests.Stats.AzureCdnLogs.Common.csproj | net472 | no |  |
 | tools/AzureSqlConnectionTest/AzureSqlConnectionTest.csproj | net472 | no |  |
 
-## Wave 2 - core mid libraries and shared test helpers (ordinal 5)
+## Wave 2 - mid libraries (NuGetGallery.Core/Services, Catalog, Jobs.Common, Validation.Common.Job) and shared test helpers (ordinal 5)
 
 | Project | TFM today | Transitional | Notes |
 |---|---|---|---|
-| src/NuGet.Services.CatalogValidation/NuGet.Services.CatalogValidation.csproj | net472;netstandard2.1 | yes | later-wave consumers: DatabaseMigrationTools (w5b) |
-| src/NuGet.Services.Messaging.Email/NuGet.Services.Messaging.Email.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (w5b) |
+| src/NuGet.Services.CatalogValidation/NuGet.Services.CatalogValidation.csproj | net472;netstandard2.1 | yes | later-wave consumers: DatabaseMigrationTools (Wave 5b) |
+| src/NuGet.Services.Messaging.Email/NuGet.Services.Messaging.Email.csproj | net472;netstandard2.0 | yes | later-wave consumers: NuGetGallery (Wave 5b) |
 | tests/NuGet.Services.Messaging.Email.Tests/NuGet.Services.Messaging.Email.Tests.csproj | net472 | no |  |
 | src/NuGet.Services.Testing.Entities/NuGet.Services.Testing.Entities.csproj | net472 | no |  |
-| src/NuGetGallery.Core/NuGetGallery.Core.csproj | net472;netstandard2.1 | yes | later-wave consumers: NuGet.Services.Metadata.Catalog (w3d), Gallery.CredentialExpiration (w3a), GitHubVulnerabilities2V3 (w3a), NuGetGallery.Services (w3a), NuGetGallery (w5b) |
-| tests/NuGetGallery.Core.Facts/NuGetGallery.Core.Facts.csproj | net472 | yes | later-wave consumers: AccountDeleter.Facts (w3a), GitHubVulnerabilities2Db.Facts (w5b), NuGetGallery.Facts (w5b), VerifyMicrosoftPackage.Facts (w3a) |
-| src/NuGet.Jobs.Common/NuGet.Jobs.Common.csproj | net472;netstandard2.1 | yes | later-wave consumers: ArchivePackages (w3b), CopyAzureContainer (w3b), Gallery.CredentialExpiration (w3a), Gallery.Maintenance (w3a), GitHubVulnerabilities2Db (w5b), GitHubVulnerabilities2V3 (w3a), NuGet.Jobs.Auxiliary2AzureSearch (w3d), NuGet.Jobs.Catalog2Registration (w3d), NuGet.Jobs.Db2AzureSearch (w3d), NuGet.Jobs.GitHubIndexer (w3a), NuGet.Services.DatabaseMigration (w5b), NuGet.SupportRequests.Notifications (w3a), Monitoring.PackageLag (w3b), SnapshotAzureBlob (w3b), Stats.AggregateCdnDownloadsInGallery (w3d), Stats.CDNLogsSanitizer (w3b), Stats.CollectAzureChinaCDNLogs (w3b), Stats.CreateAzureCdnWarehouseReports (w3b), Stats.PostProcessReports (w3b), StatusAggregator (w3b), VerifyGitHubVulnerabilities (w5b) |
+| src/NuGetGallery.Core/NuGetGallery.Core.csproj | net472;netstandard2.1 | yes | later-wave consumers: Gallery.CredentialExpiration (Wave 3a), GitHubVulnerabilities2V3 (Wave 3a), NuGetGallery (Wave 5b) |
+| tests/NuGetGallery.Core.Facts/NuGetGallery.Core.Facts.csproj | net472 | yes | later-wave consumers: AccountDeleter.Facts (Wave 3a), GitHubVulnerabilities2Db.Facts (Wave 5b), NuGetGallery.Facts (Wave 5b), VerifyMicrosoftPackage.Facts (Wave 3a) |
+| src/NuGetGallery.Services/NuGetGallery.Services.csproj | net472;netstandard2.1 | yes | later-wave consumers: AccountDeleter (Wave 3a), GitHubVulnerabilities2Db (Wave 5b), NuGet.Services.GitHub (Wave 3a), NuGetGallery (Wave 5b), VerifyMicrosoftPackage (Wave 3a) |
+| src/Catalog/NuGet.Services.Metadata.Catalog.csproj | net472;netstandard2.1 | yes | later-wave consumers: NuGet.Jobs.Catalog2AzureSearch (Wave 3d), NuGet.Services.Metadata.Catalog.Monitoring (Wave 3d), NuGet.Services.V3 (Wave 3d), Stats.AggregateCdnDownloadsInGallery (Wave 3d) |
+| src/NuGet.Jobs.Common/NuGet.Jobs.Common.csproj | net472;netstandard2.1 | yes | later-wave consumers: ArchivePackages (Wave 3b), CopyAzureContainer (Wave 3b), Gallery.CredentialExpiration (Wave 3a), Gallery.Maintenance (Wave 3a), GitHubVulnerabilities2Db (Wave 5b), GitHubVulnerabilities2V3 (Wave 3a), NuGet.Jobs.Auxiliary2AzureSearch (Wave 3d), NuGet.Jobs.Catalog2Registration (Wave 3d), NuGet.Jobs.Db2AzureSearch (Wave 3d), NuGet.Jobs.GitHubIndexer (Wave 3a), NuGet.Services.DatabaseMigration (Wave 5b), NuGet.SupportRequests.Notifications (Wave 3a), Monitoring.PackageLag (Wave 3b), SnapshotAzureBlob (Wave 3b), Stats.AggregateCdnDownloadsInGallery (Wave 3d), Stats.CDNLogsSanitizer (Wave 3b), Stats.CollectAzureChinaCDNLogs (Wave 3b), Stats.CreateAzureCdnWarehouseReports (Wave 3b), Stats.PostProcessReports (Wave 3b), StatusAggregator (Wave 3b), VerifyGitHubVulnerabilities (Wave 5b) |
 | tests/NuGet.Jobs.Common.Tests/NuGet.Jobs.Common.Tests.csproj | net472 | no |  |
-| src/Validation.Common.Job/Validation.Common.Job.csproj | net472;netstandard2.1 | yes | later-wave consumers: AccountDeleter (w3a), NuGet.Services.Revalidate (w3c), NuGet.Services.V3 (w3d), NuGet.Services.Validation.Orchestrator (w3c), PackageHash (w3c), UpdateBlobProperties (w3c), Validation.PackageSigning.RevalidateCertificate (w3c), Validation.PackageSigning.ValidateCertificate (w3c), Validation.Symbols.Core (w3c) |
+| src/Validation.Common.Job/Validation.Common.Job.csproj | net472;netstandard2.1 | yes | later-wave consumers: AccountDeleter (Wave 3a), NuGet.Services.Revalidate (Wave 3c), NuGet.Services.V3 (Wave 3d), NuGet.Services.Validation.Orchestrator (Wave 3c), PackageHash (Wave 3c), UpdateBlobProperties (Wave 3c), Validation.PackageSigning.RevalidateCertificate (Wave 3c), Validation.PackageSigning.ValidateCertificate (Wave 3c), Validation.Symbols.Core (Wave 3c) |
 | tests/Validation.Common.Job.Tests/Validation.Common.Job.Tests.csproj | net472 | no |  |
-| src/Validation.PackageSigning.Core/Validation.PackageSigning.Core.csproj | net472 | yes | later-wave consumers: NuGet.Services.Revalidate (w3c), NuGet.Services.Validation.Orchestrator (w3c), StatusAggregator (w3b), Validation.PackageSigning.RevalidateCertificate (w3c), Validation.PackageSigning.ValidateCertificate (w3c) |
-| tests/Validation.PackageSigning.Core.Tests/Validation.PackageSigning.Core.Tests.csproj | net472 | yes | later-wave consumers: Validation.PackageSigning.ProcessSignature.Tests (w3c), Validation.PackageSigning.ValidateCertificate.Tests (w3c) |
-| tests/Validation.PackageSigning.Helpers/Tests.ContextHelpers.csproj | net472 | yes | later-wave consumers: NuGet.Services.Revalidate.Tests (w3c), NuGet.Services.Validation.Orchestrator.Tests (w3c), Validation.ContentScan.Tests (w3c), Validation.PackageSigning.ProcessSignature.Tests (w3c), Validation.PackageSigning.RevalidateCertificate.Tests (w3c), Validation.PackageSigning.ScanAndSign.Tests (w3c), Validation.PackageSigning.ValidateCertificate.Tests (w3c) |
-| tests/TestUtil/TestUtil.csproj | net472 | yes | later-wave consumers: Monitoring.PackageLag.Tests (w3b), NuGet.Services.Validation.Orchestrator.Tests (w3c), Validation.PackageSigning.ProcessSignature.Tests (w3c), Validation.PackageSigning.ValidateCertificate.Tests (w3c), Validation.Symbols.Core.Tests (w3c), Validation.Symbols.Tests (w3c) |
+| src/Validation.PackageSigning.Core/Validation.PackageSigning.Core.csproj | net472 | yes | later-wave consumers: NuGet.Services.Revalidate (Wave 3c), NuGet.Services.Validation.Orchestrator (Wave 3c), StatusAggregator (Wave 3b), Validation.PackageSigning.RevalidateCertificate (Wave 3c), Validation.PackageSigning.ValidateCertificate (Wave 3c) |
+| tests/Validation.PackageSigning.Core.Tests/Validation.PackageSigning.Core.Tests.csproj | net472 | yes | later-wave consumers: Validation.PackageSigning.ProcessSignature.Tests (Wave 3c), Validation.PackageSigning.ValidateCertificate.Tests (Wave 3c) |
+| tests/Validation.PackageSigning.Helpers/Tests.ContextHelpers.csproj | net472 | yes | later-wave consumers: NuGet.Services.Revalidate.Tests (Wave 3c), NuGet.Services.Validation.Orchestrator.Tests (Wave 3c), Validation.ContentScan.Tests (Wave 3c), Validation.PackageSigning.ProcessSignature.Tests (Wave 3c), Validation.PackageSigning.RevalidateCertificate.Tests (Wave 3c), Validation.PackageSigning.ScanAndSign.Tests (Wave 3c), Validation.PackageSigning.ValidateCertificate.Tests (Wave 3c) |
+| tests/TestUtil/TestUtil.csproj | net472 | yes | later-wave consumers: Monitoring.PackageLag.Tests (Wave 3b), NuGet.Services.Validation.Orchestrator.Tests (Wave 3c), Validation.PackageSigning.ProcessSignature.Tests (Wave 3c), Validation.PackageSigning.ValidateCertificate.Tests (Wave 3c), Validation.Symbols.Core.Tests (Wave 3c), Validation.Symbols.Tests (Wave 3c) |
 
-## Wave 3a - Gallery services library and Gallery-side jobs (ordinal 6)
+## Wave 3a - Gallery-side jobs (ordinal 6)
 
 | Project | TFM today | Transitional | Notes |
 |---|---|---|---|
-| src/NuGetGallery.Services/NuGetGallery.Services.csproj | net472;netstandard2.1 | yes | later-wave consumers: GitHubVulnerabilities2Db (w5b), NuGetGallery (w5b) |
-| src/NuGet.Services.GitHub/NuGet.Services.GitHub.csproj | net472 | yes | later-wave consumers: GitHubVulnerabilities2Db (w5b) |
+| src/NuGet.Services.GitHub/NuGet.Services.GitHub.csproj | net472 | yes | later-wave consumers: GitHubVulnerabilities2Db (Wave 5b) |
 | src/VerifyMicrosoftPackage/VerifyMicrosoftPackage.csproj | net472 | no |  |
 | tests/VerifyMicrosoftPackage.Facts/VerifyMicrosoftPackage.Facts.csproj | net472 | no |  |
 | src/AccountDeleter/AccountDeleter.csproj | net472 | no |  |
@@ -167,16 +169,15 @@ Wave 6 owns no project of its own: it edits the TargetFrameworks of the transiti
 | src/SplitLargeFiles/SplitLargeFiles.csproj | net472 | no |  |
 | tests/SplitLargeFiles.Tests/SplitLargeFiles.Tests.csproj | net472 | no |  |
 
-## Wave 3d - catalog and search ingestion pipeline (ordinal 9)
+## Wave 3d - catalog and search ingestion jobs (incl. AzureSearch library) (ordinal 9)
 
 | Project | TFM today | Transitional | Notes |
 |---|---|---|---|
-| src/Catalog/NuGet.Services.Metadata.Catalog.csproj | net472;netstandard2.1 | no |  |
 | src/NuGet.Services.Metadata.Catalog.Monitoring/NuGet.Services.Metadata.Catalog.Monitoring.csproj | net472 | no |  |
 | tests/CatalogMetadataTests/CatalogMetadataTests.csproj | net472 | no |  |
 | src/NuGet.Services.V3/NuGet.Services.V3.csproj | net472;netstandard2.1 | no |  |
 | tests/NuGet.Services.V3.Tests/NuGet.Services.V3.Tests.csproj | net472 | no |  |
-| src/NuGet.Services.AzureSearch/NuGet.Services.AzureSearch.csproj | net472;netstandard2.1 | yes | later-wave consumers: Microsoft.PackageManagement.Search.Web (w4) |
+| src/NuGet.Services.AzureSearch/NuGet.Services.AzureSearch.csproj | net472;netstandard2.1 | yes | later-wave consumers: Microsoft.PackageManagement.Search.Web (Wave 4) |
 | tests/NuGet.Services.AzureSearch.Tests/NuGet.Services.AzureSearch.Tests.csproj | net472 | no |  |
 | src/NuGet.Jobs.Catalog2Registration/NuGet.Jobs.Catalog2Registration.csproj | net472 | no | Aspire resource of AppHost |
 | tests/NuGet.Jobs.Catalog2Registration.Tests/NuGet.Jobs.Catalog2Registration.Tests.csproj | net472 | no |  |
