@@ -61,6 +61,12 @@ stages:
             clean: true
             fetchTags: false
             path: $(NuGetGalleryDirectory)
+          - task: UseDotNet@2
+            displayName: Install .NET SDK from global.json
+            inputs:
+              packageType: sdk
+              useGlobalJson: true
+              workingDirectory: $(NuGetGalleryPath)
           - task: PowerShell@1
             name: build
             displayName: Build
@@ -97,6 +103,12 @@ stages:
             clean: true
             fetchTags: false
             path: $(NuGetGalleryDirectory)
+          - task: UseDotNet@2
+            displayName: Install .NET SDK from global.json
+            inputs:
+              packageType: sdk
+              useGlobalJson: true
+              workingDirectory: $(NuGetGalleryPath)
           - task: PowerShell@1
             name: build
             displayName: Build
@@ -165,6 +177,12 @@ stages:
             clean: true
             fetchTags: false
             path: $(NuGetGalleryDirectory)
+          - task: UseDotNet@2
+            displayName: Install .NET SDK from global.json
+            inputs:
+              packageType: sdk
+              useGlobalJson: true
+              workingDirectory: $(NuGetGalleryPath)
           - task: PowerShell@1
             name: build
             displayName: Build
@@ -201,6 +219,12 @@ stages:
             clean: true
             fetchTags: false
             path: $(NuGetGalleryDirectory)
+          - task: UseDotNet@2
+            displayName: Install .NET SDK from global.json
+            inputs:
+              packageType: sdk
+              useGlobalJson: true
+              workingDirectory: $(NuGetGalleryPath)
           - task: PowerShell@1
             name: build
             displayName: Build Gallery
@@ -242,6 +266,12 @@ stages:
             clean: true
             fetchTags: false
             path: $(NuGetGalleryDirectory)
+          - task: UseDotNet@2
+            displayName: Install .NET SDK from global.json
+            inputs:
+              packageType: sdk
+              useGlobalJson: true
+              workingDirectory: $(NuGetGalleryPath)
           - task: PowerShell@2
             name: build_apphost
             displayName: Build AppHost
@@ -286,6 +316,12 @@ stages:
             clean: true
             fetchTags: false
             path: $(NuGetGalleryDirectory)
+          - task: UseDotNet@2
+            displayName: Install .NET SDK from global.json
+            inputs:
+              packageType: sdk
+              useGlobalJson: true
+              workingDirectory: $(NuGetGalleryPath)
           - task: PowerShell@1
             name: build_artifacts
             displayName: Build

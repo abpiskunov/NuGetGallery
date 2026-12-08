@@ -1,7 +1,7 @@
 <Project>
 
   <!--
-    Packages a net472 JobRunner job as an Azure App Service (Windows) WebJob zip.
+    Packages a net472 (exe) or net10.0 (dll, run through dotnet) JobRunner job as an Azure App Service (Windows) WebJob zip.
     Opt in from the job project: <WebJobType>Continuous</WebJobType> (JobRunner.Run) or Triggered (JobRunner.RunOnce).
     Optional: <WebJobSchedule> (NCRONTAB, Triggered only).
     Build: msbuild <job>.csproj -t:PackageWebJob -p:Configuration=Release -restore
@@ -20,6 +20,11 @@
     <Error Condition="'$(WebJobSchedule)' != '' And '$(WebJobType)' != 'Triggered'"
            Text="WebJobSchedule applies to Triggered WebJobs only." />
 
+    <PropertyGroup>
+      <!-- net472 jobs produce an exe that is run directly; net10.0+ jobs produce a dll that is run through dotnet. -->
+      <_WebJobRunPrefix Condition="'$(TargetExt)' == '.dll'">dotnet </_WebJobRunPrefix>
+    </PropertyGroup>
+
     <ItemGroup>
       <_WebJobFile Include="$(OutDir)**\*" Exclude="$(OutDir)**\*.pdb;$(OutDir)**\*.xml;$(OutDir)webjob\**" />
       <_WebJobRunLine Include="@echo off" />
@@ -27,7 +32,7 @@
       <_WebJobRunLine Include="  echo JOB_GUARD_STORAGE app setting is required to prevent duplicate execution. 1>&amp;2" />
       <_WebJobRunLine Include="  exit /b 1" />
       <_WebJobRunLine Include=")" />
-      <_WebJobRunLine Include="&quot;%25~dp0$(TargetFileName)&quot; %25JOB_ARGS%25 -JobGuardStorageConnectionString &quot;%25JOB_GUARD_STORAGE%25&quot;" />
+      <_WebJobRunLine Include="$(_WebJobRunPrefix)&quot;%25~dp0$(TargetFileName)&quot; %25JOB_ARGS%25 -JobGuardStorageConnectionString &quot;%25JOB_GUARD_STORAGE%25&quot;" />
       <_WebJobRunLine Include="exit /b %25ERRORLEVEL%25" />
 
       <_WebJobSettingsLine Include="{" />

@@ -21,14 +21,31 @@ param (
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
-$galleryToolsBin = Join-Path $repoRoot "src\GalleryTools\bin\$Configuration\net472"
-$galleryToolsExe = Join-Path $galleryToolsBin "GalleryTools.exe"
+$galleryToolsRoot = Join-Path $repoRoot "src\GalleryTools\bin\$Configuration"
 $testDataDir = Join-Path $repoRoot "src\NuGetGallery.AppHost\testdata"
 $settingsOutput = Join-Path $repoRoot "tests\NuGetGallery.FunctionalTests\settings.CI.json"
 
-if (-not (Test-Path $galleryToolsExe))
+# Resolve the output for whichever TFM GalleryTools was built for: an exe, or a dll run through dotnet.
+$galleryToolsExe = Get-ChildItem -Path $galleryToolsRoot -Filter "GalleryTools.exe" -Recurse -Depth 1 -ErrorAction SilentlyContinue |
+	Sort-Object FullName | Select-Object -First 1
+$galleryToolsDll = Get-ChildItem -Path $galleryToolsRoot -Filter "GalleryTools.dll" -Recurse -Depth 1 -ErrorAction SilentlyContinue |
+	Sort-Object FullName | Select-Object -First 1
+
+if ($galleryToolsExe)
 {
-	throw "GalleryTools.exe not found at $galleryToolsExe. Build GalleryTools first."
+	$galleryToolsBin = $galleryToolsExe.DirectoryName
+	$galleryToolsCommand = $galleryToolsExe.FullName
+	$galleryToolsPrefixArgs = @()
+}
+elseif ($galleryToolsDll)
+{
+	$galleryToolsBin = $galleryToolsDll.DirectoryName
+	$galleryToolsCommand = "dotnet"
+	$galleryToolsPrefixArgs = @($galleryToolsDll.FullName)
+}
+else
+{
+	throw "GalleryTools.exe or GalleryTools.dll not found under $galleryToolsRoot. Build GalleryTools first."
 }
 
 # Verify the GalleryTools config file exists
@@ -44,7 +61,7 @@ else
 
 Write-Host "##[group]Seeding functional test data"
 
-& $galleryToolsExe seedfunctionaltests `
+& $galleryToolsCommand @galleryToolsPrefixArgs seedfunctionaltests `
 	--output $settingsOutput `
 	--package-dir $testDataDir `
 	--base-url "https://localhost"
