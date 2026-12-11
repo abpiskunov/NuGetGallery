@@ -2,7 +2,20 @@
 
 This document provides a comprehensive overview of the projects and their dependencies in the context of upgrading to .NETCoreApp,Version=v10.0.
 
-> **Coverage disclosure:** all 143 projects were published at commit 841573842, but the scan ran without a full restore/compile, so code-based (API) counts are a lower bound and findings are partial. Snippets were published under the 16384-byte limit. `src/NuGetGallery/NuGetGallery.csproj` was then rescanned with a full restore (`assessment_01M9HFPE2ZAJ2NQ1SR4KD2RQS2`, 8,678 incidents, 222 in `Controllers/ApiController.cs` including the line-538 Api.0001/Api.0002 findings (the 19,980-byte snippet there is referenced by path and line range, `ApiController.cs:538`, not repeated)); its project page reflects that scan. The other 142 projects keep the earlier partial counts.
+> **Coverage disclosure (aggregate, all 143 projects):** every project was published at commit 841573842 (`assessment_01M9HDJX6NP30KMM713FBGJ6M7`, composed under assessment Stage `tsk_01M9H7ZZHR7B5BN4MNFAJ9F3PJ`: 143 assessed, 1 complete, 142 partial). That scan ran without a full restore/compile, so code-based (API) counts are a lower bound. Every aggregate count on this page and in `assessment/api-issues/` and `assessment/nuget/` comes from that scan.
+>
+> **Fresh host results (`src/NuGetGallery/NuGetGallery.csproj` only):** the host was rescanned with a full restore (`assessment_01M9HFPE2ZAJ2NQ1SR4KD2RQS2`, source revision 16fe021cd, which differs from 841573842 only in this folder). It published 8,678 findings in 18 batches with no size refusal. The largest published snippet is 214 bytes. Only [projects/NuGetGallery.md](assessment/projects/NuGetGallery.md) shows these results; the aggregate counts above were not recomputed.
+>
+> **Limitation (graph association):** that import was published with an empty subject coverage. The attempt warns that the project was "retained as an unassociated observation", and its own tiles count zero assessed units. It was also scanned at 16fe021cd, so coverage composed at 841573842 still counts the host from the earlier partial scan. The fresh findings are in the live graph, but they do not change the composed coverage figures.
+>
+> **Oversized snippet (formerly 19,980 bytes):** the unrestored diagnostic that caused the earlier size refusal covers `CreatePackageInternal` in `src/NuGetGallery/Controllers/ApiController.cs`. It is now published at two anchors, each with its key first line as the snippet:
+>
+> | Rule | Published anchor | Published snippet (key line) | Diagnostic | Omitted source range (read in file) |
+> | :--- | :--- | :--- | :--- | :--- |
+> | Api.0001 (binary incompatible) | `ApiController.cs:534:9` | `private async Task<ActionResult> CreatePackageInternal()` | `System.Web.Mvc.ActionResult` is not supported; use `Microsoft.AspNetCore.Mvc.ActionResult` | method, lines 534–871 |
+> | Api.0002 (source incompatible) | `ApiController.cs:539:13` | `try` | API is available in `Microsoft.AspNetCore.SystemWebAdapters` 1.4.0 | `try` block, lines 539–849 |
+>
+> The statement-level findings inside that range are published separately at their own lines. One example is Api.0001/Api.0002 at `ApiController.cs:546:17` (`var policyResult = await SecurityPolicyService.EvaluateUserPoliciesAsync(securityPolicyAction, …)`). The ranges come from brace matching in the source, which is identical at 841573842 and 16fe021cd. The earlier local report that measured 19,980 bytes was not retained, so its exact byte span is not reproduced here.
 
 Detailed findings live alongside this file in `assessment/`. This page is the index: read it first, then open only the documents you need.
 

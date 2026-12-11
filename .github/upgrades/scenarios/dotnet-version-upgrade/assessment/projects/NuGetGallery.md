@@ -2,6 +2,8 @@
 
 [← Back to the assessment index](../../assessment.md)
 
+> **Scan source:** the counts on this page come from the full-restore rescan `assessment_01M9HFPE2ZAJ2NQ1SR4KD2RQS2` (revision 16fe021cd, 8,678 findings). The earlier unrestored scan reported 2,379+ LOC to modify across 178 files, and the index and aggregate pages still use those numbers. The import is not associated with the assessment Stage coverage; see the [index disclosure](../../assessment.md). The dependants below come from the three project references in `DatabaseMigrationTools.csproj`, `GalleryTools.csproj` and `NuGetGallery.Facts.csproj`. The rescan published only this project, so it did not report them.
+
 ## Project Info
 
 - **Current Target Framework:** net472
@@ -9,7 +11,7 @@
 - **SDK-style**: False
 - **Project Kind:** Wap
 - **Dependencies**: 16
-- **Dependants**: 0
+- **Dependants**: 3
 - **Number of Files**: 1369
 - **Number of Files with Incidents**: 292
 - **Lines of Code**: 82957
@@ -19,22 +21,28 @@
 
 **Depends on (16)** — projects this one references:
 
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Configuration\NuGet.Services.Configuration.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Contracts\NuGet.Services.Contracts.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Entities\NuGet.Services.Entities.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.FeatureFlags\NuGet.Services.FeatureFlags.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Licenses\NuGet.Services.Licenses.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Logging\NuGet.Services.Logging.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging.Email\NuGet.Services.Messaging.Email.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Owin\NuGet.Services.Owin.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.ServiceBus\NuGet.Services.ServiceBus.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Sql\NuGet.Services.Sql.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Issues\NuGet.Services.Validation.Issues.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Validation\NuGet.Services.Validation.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGetGallery.Core\NuGetGallery.Core.csproj
-- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGetGallery.Services\NuGetGallery.Services.csproj
+- [src\NuGet.Services.Configuration\NuGet.Services.Configuration.csproj](../projects/NuGet.Services.Configuration.md)
+- [src\NuGet.Services.Contracts\NuGet.Services.Contracts.csproj](../projects/NuGet.Services.Contracts.md)
+- [src\NuGet.Services.Entities\NuGet.Services.Entities.csproj](../projects/NuGet.Services.Entities.md)
+- [src\NuGet.Services.FeatureFlags\NuGet.Services.FeatureFlags.csproj](../projects/NuGet.Services.FeatureFlags.md)
+- [src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj](../projects/NuGet.Services.KeyVault.md)
+- [src\NuGet.Services.Licenses\NuGet.Services.Licenses.csproj](../projects/NuGet.Services.Licenses.md)
+- [src\NuGet.Services.Logging\NuGet.Services.Logging.csproj](../projects/NuGet.Services.Logging.md)
+- [src\NuGet.Services.Messaging.Email\NuGet.Services.Messaging.Email.csproj](../projects/NuGet.Services.Messaging.Email.md)
+- [src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj](../projects/NuGet.Services.Messaging.md)
+- [src\NuGet.Services.Owin\NuGet.Services.Owin.csproj](../projects/NuGet.Services.Owin.md)
+- [src\NuGet.Services.ServiceBus\NuGet.Services.ServiceBus.csproj](../projects/NuGet.Services.ServiceBus.md)
+- [src\NuGet.Services.Sql\NuGet.Services.Sql.csproj](../projects/NuGet.Services.Sql.md)
+- [src\NuGet.Services.Validation.Issues\NuGet.Services.Validation.Issues.csproj](../projects/NuGet.Services.Validation.Issues.md)
+- [src\NuGet.Services.Validation\NuGet.Services.Validation.csproj](../projects/NuGet.Services.Validation.md)
+- [src\NuGetGallery.Core\NuGetGallery.Core.csproj](../projects/NuGetGallery.Core.md)
+- [src\NuGetGallery.Services\NuGetGallery.Services.csproj](../projects/NuGetGallery.Services.md)
+
+**Depended on by (3)** — projects that reference this one:
+
+- [src\DatabaseMigrationTools\DatabaseMigrationTools.csproj](../projects/DatabaseMigrationTools.md)
+- [src\GalleryTools\GalleryTools.csproj](../projects/GalleryTools.md)
+- [tests\NuGetGallery.Facts\NuGetGallery.Facts.csproj](../projects/NuGetGallery.Facts.md)
 
 ## API Compatibility
 
