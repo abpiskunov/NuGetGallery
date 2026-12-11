@@ -19,14 +19,14 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj](../projects/NuGet.Services.Messaging.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj](../projects/NuGet.Services.Messaging.md)
 
 **Depended on by (4)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.Core\NuGetGallery.Core.csproj](../projects/NuGetGallery.Core.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery\NuGetGallery.csproj](../projects/NuGetGallery.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.Messaging.Email.Tests\NuGet.Services.Messaging.Email.Tests.csproj](../projects/NuGet.Services.Messaging.Email.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.Core\NuGetGallery.Core.csproj](../projects/NuGetGallery.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery\NuGetGallery.csproj](../projects/NuGetGallery.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.Messaging.Email.Tests\NuGet.Services.Messaging.Email.Tests.csproj](../projects/NuGet.Services.Messaging.Email.Tests.md)
 
 ## API Compatibility
 
@@ -35,6 +35,14 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 497 |  |
-| ***Total APIs Analyzed*** | ***497*** |  |
+| ✅ Compatible | 1032 |  |
+| ***Total APIs Analyzed*** | ***1032*** |  |
+
+## NuGet Package Issues
+
+| Package | Current Version | Suggested Version | Severity | Issue |
+| :--- | :---: | :---: | :---: | :--- |
+| NuGet.StrongName.AnglicanGeek.MarkdownMailer | 1.2.0 | — | 🔴 Mandatory | NuGet package is incompatible |
+
+Every project affected by these packages, and the versions the repository settles on: [aggregate NuGet packages](../nuget/aggregate-packages.md).
 

@@ -19,16 +19,16 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.V3\NuGet.Services.V3.csproj](../projects/NuGet.Services.V3.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.V3\NuGet.Services.V3.csproj](../projects/NuGet.Services.V3.md)
 
 **Depended on by (6)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Microsoft.PackageManagement.Search.Web\Microsoft.PackageManagement.Search.Web.csproj](../projects/Microsoft.PackageManagement.Search.Web.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Auxiliary2AzureSearch\NuGet.Jobs.Auxiliary2AzureSearch.csproj](../projects/NuGet.Jobs.Auxiliary2AzureSearch.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2AzureSearch\NuGet.Jobs.Catalog2AzureSearch.csproj](../projects/NuGet.Jobs.Catalog2AzureSearch.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Db2AzureSearch\NuGet.Jobs.Db2AzureSearch.csproj](../projects/NuGet.Jobs.Db2AzureSearch.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Stats.AggregateCdnDownloadsInGallery\Stats.AggregateCdnDownloadsInGallery.csproj](../projects/Stats.AggregateCdnDownloadsInGallery.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.AzureSearch.Tests\NuGet.Services.AzureSearch.Tests.csproj](../projects/NuGet.Services.AzureSearch.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Microsoft.PackageManagement.Search.Web\Microsoft.PackageManagement.Search.Web.csproj](../projects/Microsoft.PackageManagement.Search.Web.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Auxiliary2AzureSearch\NuGet.Jobs.Auxiliary2AzureSearch.csproj](../projects/NuGet.Jobs.Auxiliary2AzureSearch.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2AzureSearch\NuGet.Jobs.Catalog2AzureSearch.csproj](../projects/NuGet.Jobs.Catalog2AzureSearch.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Db2AzureSearch\NuGet.Jobs.Db2AzureSearch.csproj](../projects/NuGet.Jobs.Db2AzureSearch.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Stats.AggregateCdnDownloadsInGallery\Stats.AggregateCdnDownloadsInGallery.csproj](../projects/Stats.AggregateCdnDownloadsInGallery.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.AzureSearch.Tests\NuGet.Services.AzureSearch.Tests.csproj](../projects/NuGet.Services.AzureSearch.Tests.md)
 
 ## API Compatibility
 

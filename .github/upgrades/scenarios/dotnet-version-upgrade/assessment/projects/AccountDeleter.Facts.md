@@ -19,8 +19,8 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\AccountDeleter\AccountDeleter.csproj](../projects/AccountDeleter.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGetGallery.Core.Facts\NuGetGallery.Core.Facts.csproj](../projects/NuGetGallery.Core.Facts.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\AccountDeleter\AccountDeleter.csproj](../projects/AccountDeleter.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGetGallery.Core.Facts\NuGetGallery.Core.Facts.csproj](../projects/NuGetGallery.Core.Facts.md)
 
 ## API Compatibility
 
@@ -29,6 +29,6 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 91 |  |
-| ***Total APIs Analyzed*** | ***91*** |  |
+| ✅ Compatible | 1125 |  |
+| ***Total APIs Analyzed*** | ***1125*** |  |
 

@@ -19,7 +19,7 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
 
 ## API Compatibility
 
@@ -28,6 +28,6 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 15 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 355 |  |
-| ***Total APIs Analyzed*** | ***370*** |  |
+| ✅ Compatible | 840 |  |
+| ***Total APIs Analyzed*** | ***855*** |  |
 

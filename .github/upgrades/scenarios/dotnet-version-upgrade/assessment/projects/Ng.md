@@ -11,22 +11,22 @@
 - **Dependencies**: 3
 - **Dependants**: 2
 - **Number of Files**: 18
-- **Number of Files with Incidents**: 11
+- **Number of Files with Incidents**: 13
 - **Lines of Code**: 3497
-- **Estimated LOC to modify**: 43+ (at least 1.2% of the project)
+- **Estimated LOC to modify**: 75+ (at least 2.1% of the project)
 
 ## Related Projects
 
 **Depends on (3)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2Registration\NuGet.Jobs.Catalog2Registration.csproj](../projects/NuGet.Jobs.Catalog2Registration.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Metadata.Catalog.Monitoring\NuGet.Services.Metadata.Catalog.Monitoring.csproj](../projects/NuGet.Services.Metadata.Catalog.Monitoring.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2Registration\NuGet.Jobs.Catalog2Registration.csproj](../projects/NuGet.Jobs.Catalog2Registration.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Metadata.Catalog.Monitoring\NuGet.Services.Metadata.Catalog.Monitoring.csproj](../projects/NuGet.Services.Metadata.Catalog.Monitoring.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
 
 **Depended on by (2)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NgTests\NgTests.csproj](../projects/NgTests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NgTests\NgTests.csproj](../projects/NgTests.md)
 
 ## API Compatibility
 
@@ -34,7 +34,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 5 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 38 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 1978 |  |
-| ***Total APIs Analyzed*** | ***2021*** |  |
+| 🔵 Behavioral change | 70 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 4318 |  |
+| ***Total APIs Analyzed*** | ***4393*** |  |
 

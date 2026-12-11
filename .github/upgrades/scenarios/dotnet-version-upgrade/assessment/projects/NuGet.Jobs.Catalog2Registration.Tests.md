@@ -19,8 +19,8 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2Registration\NuGet.Jobs.Catalog2Registration.csproj](../projects/NuGet.Jobs.Catalog2Registration.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.V3.Tests\NuGet.Services.V3.Tests.csproj](../projects/NuGet.Services.V3.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2Registration\NuGet.Jobs.Catalog2Registration.csproj](../projects/NuGet.Jobs.Catalog2Registration.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.V3.Tests\NuGet.Services.V3.Tests.csproj](../projects/NuGet.Services.V3.Tests.md)
 
 ## API Compatibility
 

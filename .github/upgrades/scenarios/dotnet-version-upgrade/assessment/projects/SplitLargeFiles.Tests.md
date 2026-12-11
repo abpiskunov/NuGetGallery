@@ -19,8 +19,8 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\SplitLargeFiles\SplitLargeFiles.csproj](../projects/SplitLargeFiles.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\Validation.Symbols.Tests\Validation.Symbols.Tests.csproj](../projects/Validation.Symbols.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\SplitLargeFiles\SplitLargeFiles.csproj](../projects/SplitLargeFiles.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.Symbols.Tests\Validation.Symbols.Tests.csproj](../projects/Validation.Symbols.Tests.md)
 
 ## API Compatibility
 

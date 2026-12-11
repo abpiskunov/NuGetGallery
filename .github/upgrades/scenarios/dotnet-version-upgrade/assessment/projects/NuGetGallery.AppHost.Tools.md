@@ -17,11 +17,11 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost.Config\NuGetGallery.AppHost.Config.csproj](../projects/NuGetGallery.AppHost.Config.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost.Config\NuGetGallery.AppHost.Config.csproj](../projects/NuGetGallery.AppHost.Config.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
 
 ## API Compatibility
 

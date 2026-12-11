@@ -19,10 +19,10 @@
 
 **Depends on (4)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.PackageSigning.ProcessSignature\Validation.PackageSigning.ProcessSignature.csproj](../projects/Validation.PackageSigning.ProcessSignature.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Core.Tests\Validation.PackageSigning.Core.Tests.csproj](../projects/Validation.PackageSigning.Core.Tests.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Helpers\Tests.ContextHelpers.csproj](../projects/Tests.ContextHelpers.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.PackageSigning.ProcessSignature\Validation.PackageSigning.ProcessSignature.csproj](../projects/Validation.PackageSigning.ProcessSignature.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Core.Tests\Validation.PackageSigning.Core.Tests.csproj](../projects/Validation.PackageSigning.Core.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Helpers\Tests.ContextHelpers.csproj](../projects/Tests.ContextHelpers.md)
 
 ## API Compatibility
 

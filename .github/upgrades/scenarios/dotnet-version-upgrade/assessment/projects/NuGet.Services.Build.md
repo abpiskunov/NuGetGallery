@@ -19,7 +19,7 @@
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.Build.Tests\NuGet.Services.Build.Tests.csproj](../projects/NuGet.Services.Build.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.Build.Tests\NuGet.Services.Build.Tests.csproj](../projects/NuGet.Services.Build.Tests.md)
 
 ## API Compatibility
 

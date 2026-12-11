@@ -19,14 +19,14 @@
 
 **Depends on (4)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Incidents\NuGet.Services.Incidents.csproj](../projects/NuGet.Services.Incidents.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Status.Table\NuGet.Services.Status.Table.csproj](../projects/NuGet.Services.Status.Table.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.PackageSigning.Core\Validation.PackageSigning.Core.csproj](../projects/Validation.PackageSigning.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Incidents\NuGet.Services.Incidents.csproj](../projects/NuGet.Services.Incidents.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Status.Table\NuGet.Services.Status.Table.csproj](../projects/NuGet.Services.Status.Table.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.PackageSigning.Core\Validation.PackageSigning.Core.csproj](../projects/Validation.PackageSigning.Core.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\StatusAggregator.Tests\StatusAggregator.Tests.csproj](../projects/StatusAggregator.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\StatusAggregator.Tests\StatusAggregator.Tests.csproj](../projects/StatusAggregator.Tests.md)
 
 ## API Compatibility
 

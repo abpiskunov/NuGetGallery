@@ -19,12 +19,12 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Microsoft.PackageManagement.Search.Web\Microsoft.PackageManagement.Search.Web.csproj](../projects/Microsoft.PackageManagement.Search.Web.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Microsoft.PackageManagement.Search.Web\Microsoft.PackageManagement.Search.Web.csproj](../projects/Microsoft.PackageManagement.Search.Web.md)
 
 **Depended on by (2)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.SearchService.Core.Tests\NuGet.Services.SearchService.Core.Tests.csproj](../projects/NuGet.Services.SearchService.Core.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.SearchService.Core.Tests\NuGet.Services.SearchService.Core.Tests.csproj](../projects/NuGet.Services.SearchService.Core.Tests.md)
 
 ## API Compatibility
 

@@ -19,8 +19,8 @@
 
 **Depended on by (2)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery\NuGetGallery.csproj](../projects/NuGetGallery.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.Licenses.Tests\NuGet.Services.Licenses.Tests.csproj](../projects/NuGet.Services.Licenses.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery\NuGetGallery.csproj](../projects/NuGetGallery.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.Licenses.Tests\NuGet.Services.Licenses.Tests.csproj](../projects/NuGet.Services.Licenses.Tests.md)
 
 ## API Compatibility
 
@@ -29,8 +29,8 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 109 |  |
-| ***Total APIs Analyzed*** | ***109*** |  |
+| ✅ Compatible | 546 |  |
+| ***Total APIs Analyzed*** | ***546*** |  |
 
 ## NuGet Package Issues
 

@@ -19,8 +19,8 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging.Email\NuGet.Services.Messaging.Email.csproj](../projects/NuGet.Services.Messaging.Email.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj](../projects/NuGet.Services.Messaging.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging.Email\NuGet.Services.Messaging.Email.csproj](../projects/NuGet.Services.Messaging.Email.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj](../projects/NuGet.Services.Messaging.md)
 
 ## API Compatibility
 

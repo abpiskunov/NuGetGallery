@@ -19,7 +19,7 @@
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\StatusAggregator\StatusAggregator.csproj](../projects/StatusAggregator.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\StatusAggregator\StatusAggregator.csproj](../projects/StatusAggregator.md)
 
 ## API Compatibility
 

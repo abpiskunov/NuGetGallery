@@ -13,13 +13,13 @@
 - **Number of Files**: 3
 - **Number of Files with Incidents**: 2
 - **Lines of Code**: 373
-- **Estimated LOC to modify**: 24+ (at least 6.4% of the project)
+- **Estimated LOC to modify**: 46+ (at least 12.3% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Metadata.Catalog.Monitoring\NuGet.Services.Metadata.Catalog.Monitoring.csproj](../projects/NuGet.Services.Metadata.Catalog.Monitoring.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Metadata.Catalog.Monitoring\NuGet.Services.Metadata.Catalog.Monitoring.csproj](../projects/NuGet.Services.Metadata.Catalog.Monitoring.md)
 
 ## API Compatibility
 
@@ -27,7 +27,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 24 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 148 |  |
-| ***Total APIs Analyzed*** | ***172*** |  |
+| 🔵 Behavioral change | 46 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1098 |  |
+| ***Total APIs Analyzed*** | ***1144*** |  |
 

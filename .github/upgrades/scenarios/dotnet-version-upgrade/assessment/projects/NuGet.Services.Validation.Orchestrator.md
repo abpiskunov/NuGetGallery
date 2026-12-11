@@ -19,19 +19,19 @@
 
 **Depends on (5)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.Common.Job\Validation.Common.Job.csproj](../projects/Validation.Common.Job.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.ContentScan.Core\Validation.ContentScan.Core.csproj](../projects/Validation.ContentScan.Core.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.PackageSigning.Core\Validation.PackageSigning.Core.csproj](../projects/Validation.PackageSigning.Core.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.ScanAndSign.Core\Validation.ScanAndSign.Core.csproj](../projects/Validation.ScanAndSign.Core.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.Symbols.Core\Validation.Symbols.Core.csproj](../projects/Validation.Symbols.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Common.Job\Validation.Common.Job.csproj](../projects/Validation.Common.Job.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.ContentScan.Core\Validation.ContentScan.Core.csproj](../projects/Validation.ContentScan.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.PackageSigning.Core\Validation.PackageSigning.Core.csproj](../projects/Validation.PackageSigning.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.ScanAndSign.Core\Validation.ScanAndSign.Core.csproj](../projects/Validation.ScanAndSign.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Symbols.Core\Validation.Symbols.Core.csproj](../projects/Validation.Symbols.Core.md)
 
 **Depended on by (5)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.PackageSigning.ProcessSignature\Validation.PackageSigning.ProcessSignature.csproj](../projects/Validation.PackageSigning.ProcessSignature.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.Symbols\Validation.Symbols.Job.csproj](../projects/Validation.Symbols.Job.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.Validation.Orchestrator.Tests\NuGet.Services.Validation.Orchestrator.Tests.csproj](../projects/NuGet.Services.Validation.Orchestrator.Tests.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\Validation.ContentScan.tests\Validation.ContentScan.Tests.csproj](../projects/Validation.ContentScan.Tests.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ScanAndSign.Tests\Validation.PackageSigning.ScanAndSign.Tests.csproj](../projects/Validation.PackageSigning.ScanAndSign.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.PackageSigning.ProcessSignature\Validation.PackageSigning.ProcessSignature.csproj](../projects/Validation.PackageSigning.ProcessSignature.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Symbols\Validation.Symbols.Job.csproj](../projects/Validation.Symbols.Job.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.Validation.Orchestrator.Tests\NuGet.Services.Validation.Orchestrator.Tests.csproj](../projects/NuGet.Services.Validation.Orchestrator.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.ContentScan.tests\Validation.ContentScan.Tests.csproj](../projects/Validation.ContentScan.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ScanAndSign.Tests\Validation.PackageSigning.ScanAndSign.Tests.csproj](../projects/Validation.PackageSigning.ScanAndSign.Tests.md)
 
 ## API Compatibility
 

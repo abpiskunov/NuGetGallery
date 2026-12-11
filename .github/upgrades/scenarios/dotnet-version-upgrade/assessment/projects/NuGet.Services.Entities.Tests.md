@@ -19,7 +19,7 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Entities\NuGet.Services.Entities.csproj](../projects/NuGet.Services.Entities.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Entities\NuGet.Services.Entities.csproj](../projects/NuGet.Services.Entities.md)
 
 ## API Compatibility
 

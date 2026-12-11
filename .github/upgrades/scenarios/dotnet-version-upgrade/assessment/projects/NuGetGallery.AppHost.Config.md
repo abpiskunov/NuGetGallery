@@ -17,8 +17,8 @@
 
 **Depended on by (2)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost.Tools\NuGetGallery.AppHost.Tools.csproj](../projects/NuGetGallery.AppHost.Tools.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost.Tools\NuGetGallery.AppHost.Tools.csproj](../projects/NuGetGallery.AppHost.Tools.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
 
 ## API Compatibility
 

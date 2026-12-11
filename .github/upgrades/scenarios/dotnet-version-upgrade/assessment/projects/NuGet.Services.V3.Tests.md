@@ -19,14 +19,14 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.V3\NuGet.Services.V3.csproj](../projects/NuGet.Services.V3.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Protocol.Catalog.Tests\NuGet.Protocol.Catalog.Tests.csproj](../projects/NuGet.Protocol.Catalog.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.V3\NuGet.Services.V3.csproj](../projects/NuGet.Services.V3.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Protocol.Catalog.Tests\NuGet.Protocol.Catalog.Tests.csproj](../projects/NuGet.Protocol.Catalog.Tests.md)
 
 **Depended on by (3)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\CatalogTests\CatalogTests.csproj](../projects/CatalogTests.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Jobs.Catalog2Registration.Tests\NuGet.Jobs.Catalog2Registration.Tests.csproj](../projects/NuGet.Jobs.Catalog2Registration.Tests.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.AzureSearch.Tests\NuGet.Services.AzureSearch.Tests.csproj](../projects/NuGet.Services.AzureSearch.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\CatalogTests\CatalogTests.csproj](../projects/CatalogTests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Jobs.Catalog2Registration.Tests\NuGet.Jobs.Catalog2Registration.Tests.csproj](../projects/NuGet.Jobs.Catalog2Registration.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.AzureSearch.Tests\NuGet.Services.AzureSearch.Tests.csproj](../projects/NuGet.Services.AzureSearch.Tests.md)
 
 ## API Compatibility
 
@@ -35,6 +35,6 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 10 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 830 |  |
-| ***Total APIs Analyzed*** | ***840*** |  |
+| ✅ Compatible | 1732 |  |
+| ***Total APIs Analyzed*** | ***1742*** |  |
 

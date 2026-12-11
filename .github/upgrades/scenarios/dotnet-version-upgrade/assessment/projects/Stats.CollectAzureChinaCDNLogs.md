@@ -19,12 +19,12 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Stats.AzureCdnLogs.Common\Stats.AzureCdnLogs.Common.csproj](../projects/Stats.AzureCdnLogs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Stats.AzureCdnLogs.Common\Stats.AzureCdnLogs.Common.csproj](../projects/Stats.AzureCdnLogs.Common.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\Tests.Stats.CollectAzureChinaCDNLogs\Tests.Stats.CollectAzureChinaCDNLogs.csproj](../projects/Tests.Stats.CollectAzureChinaCDNLogs.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Tests.Stats.CollectAzureChinaCDNLogs\Tests.Stats.CollectAzureChinaCDNLogs.csproj](../projects/Tests.Stats.CollectAzureChinaCDNLogs.md)
 
 ## API Compatibility
 

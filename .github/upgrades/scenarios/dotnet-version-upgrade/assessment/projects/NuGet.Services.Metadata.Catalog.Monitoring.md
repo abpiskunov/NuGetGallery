@@ -11,21 +11,21 @@
 - **Dependencies**: 2
 - **Dependants**: 2
 - **Number of Files**: 87
-- **Number of Files with Incidents**: 19
+- **Number of Files with Incidents**: 20
 - **Lines of Code**: 4547
-- **Estimated LOC to modify**: 87+ (at least 1.9% of the project)
+- **Estimated LOC to modify**: 91+ (at least 2.0% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Catalog\NuGet.Services.Metadata.Catalog.csproj](../projects/NuGet.Services.Metadata.Catalog.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Catalog\NuGet.Services.Metadata.Catalog.csproj](../projects/NuGet.Services.Metadata.Catalog.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
 
 **Depended on by (2)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Ng\Ng.csproj](../projects/Ng.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\CatalogMetadataTests\CatalogMetadataTests.csproj](../projects/CatalogMetadataTests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Ng\Ng.csproj](../projects/Ng.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\CatalogMetadataTests\CatalogMetadataTests.csproj](../projects/CatalogMetadataTests.md)
 
 ## API Compatibility
 
@@ -33,9 +33,9 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 87 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 2079 |  |
-| ***Total APIs Analyzed*** | ***2166*** |  |
+| 🔵 Behavioral change | 91 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 3901 |  |
+| ***Total APIs Analyzed*** | ***3992*** |  |
 
 ## NuGet Package Issues
 

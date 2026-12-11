@@ -19,7 +19,7 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.GitHubIndexer\NuGet.Jobs.GitHubIndexer.csproj](../projects/NuGet.Jobs.GitHubIndexer.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.GitHubIndexer\NuGet.Jobs.GitHubIndexer.csproj](../projects/NuGet.Jobs.GitHubIndexer.md)
 
 ## API Compatibility
 

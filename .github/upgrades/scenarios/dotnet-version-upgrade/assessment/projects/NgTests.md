@@ -11,27 +11,33 @@
 - **Dependencies**: 1
 - **Dependants**: 1
 - **Number of Files**: 62
-- **Number of Files with Incidents**: 15
+- **Number of Files with Incidents**: 23
 - **Lines of Code**: 9698
-- **Estimated LOC to modify**: 199+ (at least 2.1% of the project)
+- **Estimated LOC to modify**: 473+ (at least 4.9% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Ng\Ng.csproj](../projects/Ng.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Ng\Ng.csproj](../projects/Ng.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\CatalogTests\CatalogTests.csproj](../projects/CatalogTests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\CatalogTests\CatalogTests.csproj](../projects/CatalogTests.md)
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
-| 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 199 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 4381 |  |
-| ***Total APIs Analyzed*** | ***4580*** |  |
+| 🟡 Source Incompatible | 1 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔵 Behavioral change | 472 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 11452 |  |
+| ***Total APIs Analyzed*** | ***11925*** |  |
+
+## Project Technologies and Features
+
+| Technology | Issues | Percentage | Migration Path |
+| :--- | :---: | :---: | :--- |
+| Legacy Cryptography | 1 | 0.2% | Obsolete or insecure cryptographic algorithms that have been deprecated for security reasons. These algorithms are no longer considered secure by modern standards. Migrate to modern cryptographic APIs using secure algorithms. |
 

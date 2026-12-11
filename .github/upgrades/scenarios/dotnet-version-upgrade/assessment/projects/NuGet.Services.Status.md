@@ -19,9 +19,9 @@
 
 **Depended on by (3)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Revalidate\NuGet.Services.Revalidate.csproj](../projects/NuGet.Services.Revalidate.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Services.Status.Table\NuGet.Services.Status.Table.csproj](../projects/NuGet.Services.Status.Table.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.Status.Tests\NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Revalidate\NuGet.Services.Revalidate.csproj](../projects/NuGet.Services.Revalidate.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Status.Table\NuGet.Services.Status.Table.csproj](../projects/NuGet.Services.Status.Table.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.Status.Tests\NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md)
 
 ## API Compatibility
 

@@ -19,12 +19,12 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGet.Protocol.Catalog\NuGet.Protocol.Catalog.csproj](../projects/NuGet.Protocol.Catalog.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Protocol.Catalog\NuGet.Protocol.Catalog.csproj](../projects/NuGet.Protocol.Catalog.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\Monitoring.PackageLag.Tests\Monitoring.PackageLag.Tests.csproj](../projects/Monitoring.PackageLag.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Monitoring.PackageLag.Tests\Monitoring.PackageLag.Tests.csproj](../projects/Monitoring.PackageLag.Tests.md)
 
 ## API Compatibility
 

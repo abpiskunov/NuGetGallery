@@ -11,17 +11,17 @@
 - **Dependencies**: 0
 - **Dependants**: 3
 - **Number of Files**: 0
-- **Number of Files with Incidents**: 1
+- **Number of Files with Incidents**: 3
 - **Lines of Code**: 0
-- **Estimated LOC to modify**: 0+ (at least 0.0% of the project)
+- **Estimated LOC to modify**: 4+ (at least 0.0% of the project)
 
 ## Related Projects
 
 **Depended on by (3)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Catalog\NuGet.Services.Metadata.Catalog.csproj](../projects/NuGet.Services.Metadata.Catalog.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\PackageLagMonitor\Monitoring.PackageLag.csproj](../projects/Monitoring.PackageLag.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Protocol.Catalog.Tests\NuGet.Protocol.Catalog.Tests.csproj](../projects/NuGet.Protocol.Catalog.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Catalog\NuGet.Services.Metadata.Catalog.csproj](../projects/NuGet.Services.Metadata.Catalog.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\PackageLagMonitor\Monitoring.PackageLag.csproj](../projects/Monitoring.PackageLag.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Protocol.Catalog.Tests\NuGet.Protocol.Catalog.Tests.csproj](../projects/NuGet.Protocol.Catalog.Tests.md)
 
 ## API Compatibility
 
@@ -29,9 +29,9 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 924 |  |
-| ***Total APIs Analyzed*** | ***924*** |  |
+| 🔵 Behavioral change | 4 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1785 |  |
+| ***Total APIs Analyzed*** | ***1789*** |  |
 
 ## NuGet Package Issues
 

@@ -11,28 +11,28 @@
 - **Dependencies**: 2
 - **Dependants**: 1
 - **Number of Files**: 39
-- **Number of Files with Incidents**: 2
+- **Number of Files with Incidents**: 3
 - **Lines of Code**: 2384
-- **Estimated LOC to modify**: 15+ (at least 0.6% of the project)
+- **Estimated LOC to modify**: 18+ (at least 0.8% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\NuGetGallery.Services\NuGetGallery.Services.csproj](../projects/NuGetGallery.Services.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\src\Validation.Common.Job\Validation.Common.Job.csproj](../projects/Validation.Common.Job.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.Services\NuGetGallery.Services.csproj](../projects/NuGetGallery.Services.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Common.Job\Validation.Common.Job.csproj](../projects/Validation.Common.Job.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\AccountDeleter.Facts\AccountDeleter.Facts.csproj](../projects/AccountDeleter.Facts.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\AccountDeleter.Facts\AccountDeleter.Facts.csproj](../projects/AccountDeleter.Facts.md)
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
-| 🔴 Binary Incompatible | 0 | High - Require code changes |
-| 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔴 Binary Incompatible | 1 | High - Require code changes |
+| 🟡 Source Incompatible | 2 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 15 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 1994 |  |
-| ***Total APIs Analyzed*** | ***2009*** |  |
+| ✅ Compatible | 3304 |  |
+| ***Total APIs Analyzed*** | ***3322*** |  |
 

@@ -19,7 +19,7 @@
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\m38maw4kkr8c\abpiskunov-NuGetGallery\tests\NuGet.Services.AzureSearch.FunctionalTests\NuGet.Services.AzureSearch.FunctionalTests.csproj](../projects/NuGet.Services.AzureSearch.FunctionalTests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.AzureSearch.FunctionalTests\NuGet.Services.AzureSearch.FunctionalTests.csproj](../projects/NuGet.Services.AzureSearch.FunctionalTests.md)
 
 ## API Compatibility
 
@@ -28,8 +28,8 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 2 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 10 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 650 |  |
-| ***Total APIs Analyzed*** | ***662*** |  |
+| ✅ Compatible | 1060 |  |
+| ***Total APIs Analyzed*** | ***1072*** |  |
 
 ## NuGet Package Issues
 
