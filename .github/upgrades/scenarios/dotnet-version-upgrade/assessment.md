@@ -1,6 +1,18 @@
 # Projects and dependencies analysis
 
-This document provides a comprehensive overview of the projects and their dependencies in the context of upgrading to .NETCoreApp,Version=v10.0.
+> [!WARNING]
+> **Partial coverage. Do not treat this as a complete assessment.**
+>
+> This folder was rendered from scan `assessment_01M9H85J75Y3VV8YMQ651ND26R` at commit `8415738427c9`. That scan published all 143 projects, but code analysis ran without restored packages, so only 1 project (NuGetGallery.AppHost.Config) is complete. The other 142 are partial.
+>
+> - The package, project-file and feature findings are reliable.
+> - The API counts below are **lower bounds**. They do not include the APIs of unresolved package references.
+>
+> Two rescans with all solutions restored (`assessment_01M9H8Y2JMTK758CNKGKHWBYJ4` and `assessment_01M9HAY15BYW0FJZ15GB2BPV0E`, at commit `3e56ee7`) published only 30 of the 143 projects. Each time, Studio rejected the publication batch because three findings (Api.0001 and Api.0002) at `src/NuGetGallery/Controllers/ApiController.cs:538` carry a 19,980-byte snippet, which exceeds the 16,384-byte limit. This is a Studio tool defect.
+>
+> Re-render this folder after the defect is fixed and a complete rescan is published.
+
+This document provides an overview of the projects and their dependencies in the context of upgrading to .NETCoreApp,Version=v10.0.
 
 Detailed findings live alongside this file in `assessment/`. This page is the index: read it first, then open only the documents you need.
 
