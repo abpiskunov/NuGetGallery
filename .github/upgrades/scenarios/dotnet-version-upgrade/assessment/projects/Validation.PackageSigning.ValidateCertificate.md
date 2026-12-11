@@ -1,0 +1,38 @@
+# src\Validation.PackageSigning.ValidateCertificate\Validation.PackageSigning.ValidateCertificate.csproj
+
+[← Back to the assessment index](../../assessment.md)
+
+## Project Info
+
+- **Current Target Framework:** net472
+- **Proposed Target Framework:** net10.0
+- **SDK-style**: True
+- **Project Kind:** DotNetCoreApp
+- **Dependencies**: 2
+- **Dependants**: 1
+- **Number of Files**: 15
+- **Number of Files with Incidents**: 2
+- **Lines of Code**: 2020
+- **Estimated LOC to modify**: 2+ (at least 0.1% of the project)
+
+## Related Projects
+
+**Depends on (2)** — projects this one references:
+
+- [Q:\\.copilot_work\studio-home-spec29\sb\k\5h1tyzn9f8hb\abpiskunov-NuGetGallery\src\Validation.Common.Job\Validation.Common.Job.csproj](../projects/Validation.Common.Job.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\k\5h1tyzn9f8hb\abpiskunov-NuGetGallery\src\Validation.PackageSigning.Core\Validation.PackageSigning.Core.csproj](../projects/Validation.PackageSigning.Core.md)
+
+**Depended on by (1)** — projects that reference this one:
+
+- [Q:\\.copilot_work\studio-home-spec29\sb\k\5h1tyzn9f8hb\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ValidateCertificate.Tests\Validation.PackageSigning.ValidateCertificate.Tests.csproj](../projects/Validation.PackageSigning.ValidateCertificate.Tests.md)
+
+## API Compatibility
+
+| Category | Count | Impact |
+| :--- | :---: | :--- |
+| 🔴 Binary Incompatible | 1 | High - Require code changes |
+| 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔵 Behavioral change | 1 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 2227 |  |
+| ***Total APIs Analyzed*** | ***2229*** |  |
+

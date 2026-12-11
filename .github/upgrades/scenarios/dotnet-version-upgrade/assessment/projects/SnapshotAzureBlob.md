@@ -1,0 +1,41 @@
+# src\SnapshotAzureBlob\SnapshotAzureBlob.csproj
+
+[← Back to the assessment index](../../assessment.md)
+
+## Project Info
+
+- **Current Target Framework:** net472
+- **Proposed Target Framework:** net10.0
+- **SDK-style**: True
+- **Project Kind:** DotNetCoreApp
+- **Dependencies**: 1
+- **Dependants**: 0
+- **Number of Files**: 4
+- **Number of Files with Incidents**: 2
+- **Lines of Code**: 125
+- **Estimated LOC to modify**: 1+ (at least 0.8% of the project)
+
+## Related Projects
+
+**Depends on (1)** — projects this one references:
+
+- [Q:\\.copilot_work\studio-home-spec29\sb\k\5h1tyzn9f8hb\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+
+## API Compatibility
+
+| Category | Count | Impact |
+| :--- | :---: | :--- |
+| 🔴 Binary Incompatible | 0 | High - Require code changes |
+| 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔵 Behavioral change | 1 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 469 |  |
+| ***Total APIs Analyzed*** | ***470*** |  |
+
+## NuGet Package Issues
+
+| Package | Current Version | Suggested Version | Severity | Issue |
+| :--- | :---: | :---: | :---: | :--- |
+| System.ComponentModel.EventBasedAsync | 4.0.11 | — | 🔴 Mandatory | NuGet package functionality is included with framework reference |
+
+Every project affected by these packages, and the versions the repository settles on: [aggregate NuGet packages](../nuget/aggregate-packages.md).
+
