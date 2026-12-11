@@ -11,20 +11,20 @@
 - **Dependencies**: 2
 - **Dependants**: 1
 - **Number of Files**: 12
-- **Number of Files with Incidents**: 1
+- **Number of Files with Incidents**: 2
 - **Lines of Code**: 983
-- **Estimated LOC to modify**: 0+ (at least 0.0% of the project)
+- **Estimated LOC to modify**: 1+ (at least 0.1% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Symbols\Validation.Symbols.Job.csproj](../projects/Validation.Symbols.Job.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Validation.Symbols\Validation.Symbols.Job.csproj](../projects/Validation.Symbols.Job.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\SplitLargeFiles.Tests\SplitLargeFiles.Tests.csproj](../projects/SplitLargeFiles.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\SplitLargeFiles.Tests\SplitLargeFiles.Tests.csproj](../projects/SplitLargeFiles.Tests.md)
 
 ## API Compatibility
 
@@ -32,7 +32,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 123 |  |
-| ***Total APIs Analyzed*** | ***123*** |  |
+| 🔵 Behavioral change | 1 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 790 |  |
+| ***Total APIs Analyzed*** | ***791*** |  |
 

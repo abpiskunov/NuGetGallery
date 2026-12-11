@@ -11,27 +11,27 @@
 - **Dependencies**: 1
 - **Dependants**: 1
 - **Number of Files**: 20
-- **Number of Files with Incidents**: 2
+- **Number of Files with Incidents**: 6
 - **Lines of Code**: 2707
-- **Estimated LOC to modify**: 8+ (at least 0.3% of the project)
+- **Estimated LOC to modify**: 42+ (at least 1.6% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ProcessSignature.Tests\Validation.PackageSigning.ProcessSignature.Tests.csproj](../projects/Validation.PackageSigning.ProcessSignature.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ProcessSignature.Tests\Validation.PackageSigning.ProcessSignature.Tests.csproj](../projects/Validation.PackageSigning.ProcessSignature.Tests.md)
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
-| 🔴 Binary Incompatible | 0 | High - Require code changes |
-| 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 8 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 2234 |  |
-| ***Total APIs Analyzed*** | ***2242*** |  |
+| 🔴 Binary Incompatible | 3 | High - Require code changes |
+| 🟡 Source Incompatible | 22 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔵 Behavioral change | 17 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 4845 |  |
+| ***Total APIs Analyzed*** | ***4887*** |  |
 

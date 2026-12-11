@@ -11,16 +11,16 @@
 - **Dependencies**: 2
 - **Dependants**: 0
 - **Number of Files**: 11
-- **Number of Files with Incidents**: 2
+- **Number of Files with Incidents**: 3
 - **Lines of Code**: 4582
-- **Estimated LOC to modify**: 4+ (at least 0.1% of the project)
+- **Estimated LOC to modify**: 8+ (at least 0.2% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2Registration\NuGet.Jobs.Catalog2Registration.csproj](../projects/NuGet.Jobs.Catalog2Registration.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.V3.Tests\NuGet.Services.V3.Tests.csproj](../projects/NuGet.Services.V3.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Jobs.Catalog2Registration\NuGet.Jobs.Catalog2Registration.csproj](../projects/NuGet.Jobs.Catalog2Registration.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\NuGet.Services.V3.Tests\NuGet.Services.V3.Tests.csproj](../projects/NuGet.Services.V3.Tests.md)
 
 ## API Compatibility
 
@@ -28,7 +28,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 4 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 261 |  |
-| ***Total APIs Analyzed*** | ***265*** |  |
+| 🔵 Behavioral change | 8 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 925 |  |
+| ***Total APIs Analyzed*** | ***933*** |  |
 

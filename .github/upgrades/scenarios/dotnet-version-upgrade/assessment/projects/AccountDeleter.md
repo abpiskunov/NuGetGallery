@@ -19,12 +19,12 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.Services\NuGetGallery.Services.csproj](../projects/NuGetGallery.Services.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Common.Job\Validation.Common.Job.csproj](../projects/Validation.Common.Job.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGetGallery.Services\NuGetGallery.Services.csproj](../projects/NuGetGallery.Services.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Validation.Common.Job\Validation.Common.Job.csproj](../projects/Validation.Common.Job.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\AccountDeleter.Facts\AccountDeleter.Facts.csproj](../projects/AccountDeleter.Facts.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\AccountDeleter.Facts\AccountDeleter.Facts.csproj](../projects/AccountDeleter.Facts.md)
 
 ## API Compatibility
 

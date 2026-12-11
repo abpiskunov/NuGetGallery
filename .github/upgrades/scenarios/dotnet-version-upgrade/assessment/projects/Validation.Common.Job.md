@@ -19,22 +19,22 @@
 
 **Depends on (3)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.ServiceBus\NuGet.Services.ServiceBus.csproj](../projects/NuGet.Services.ServiceBus.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.ServiceBus\NuGet.Services.ServiceBus.csproj](../projects/NuGet.Services.ServiceBus.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
 
 **Depended on by (10)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\AccountDeleter\AccountDeleter.csproj](../projects/AccountDeleter.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Revalidate\NuGet.Services.Revalidate.csproj](../projects/NuGet.Services.Revalidate.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.V3\NuGet.Services.V3.csproj](../projects/NuGet.Services.V3.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\PackageHash\PackageHash.csproj](../projects/PackageHash.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\UpdateBlobProperties\UpdateBlobProperties.csproj](../projects/UpdateBlobProperties.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.PackageSigning.Core\Validation.PackageSigning.Core.csproj](../projects/Validation.PackageSigning.Core.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.PackageSigning.RevalidateCertificate\Validation.PackageSigning.RevalidateCertificate.csproj](../projects/Validation.PackageSigning.RevalidateCertificate.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.PackageSigning.ValidateCertificate\Validation.PackageSigning.ValidateCertificate.csproj](../projects/Validation.PackageSigning.ValidateCertificate.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Symbols.Core\Validation.Symbols.Core.csproj](../projects/Validation.Symbols.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\AccountDeleter\AccountDeleter.csproj](../projects/AccountDeleter.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Revalidate\NuGet.Services.Revalidate.csproj](../projects/NuGet.Services.Revalidate.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.V3\NuGet.Services.V3.csproj](../projects/NuGet.Services.V3.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\PackageHash\PackageHash.csproj](../projects/PackageHash.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\UpdateBlobProperties\UpdateBlobProperties.csproj](../projects/UpdateBlobProperties.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Validation.PackageSigning.Core\Validation.PackageSigning.Core.csproj](../projects/Validation.PackageSigning.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Validation.PackageSigning.RevalidateCertificate\Validation.PackageSigning.RevalidateCertificate.csproj](../projects/Validation.PackageSigning.RevalidateCertificate.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Validation.PackageSigning.ValidateCertificate\Validation.PackageSigning.ValidateCertificate.csproj](../projects/Validation.PackageSigning.ValidateCertificate.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Validation.Symbols.Core\Validation.Symbols.Core.csproj](../projects/Validation.Symbols.Core.md)
 
 ## API Compatibility
 

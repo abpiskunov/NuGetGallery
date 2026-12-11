@@ -6,10 +6,10 @@
 
 - **Current Target Framework:** net10.0✅
 - **SDK-style**: True
-- **Project Kind:** ClassLibrary
+- **Project Kind:** DotNetCoreApp
 - **Dependencies**: 2
 - **Dependants**: 0
-- **Number of Files**: 39
+- **Number of Files**: 41
 - **Lines of Code**: 4453
 - **Estimated LOC to modify**: 0+ (at least 0.0% of the project)
 
@@ -17,8 +17,8 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGetGallery.FunctionalTests.Core\NuGetGallery.FunctionalTests.Core.csproj](../projects/NuGetGallery.FunctionalTests.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGetGallery.AppHost\NuGetGallery.AppHost.csproj](../projects/NuGetGallery.AppHost.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\NuGetGallery.FunctionalTests.Core\NuGetGallery.FunctionalTests.Core.csproj](../projects/NuGetGallery.FunctionalTests.Core.md)
 
 ## API Compatibility
 

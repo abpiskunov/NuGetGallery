@@ -13,14 +13,14 @@
 - **Number of Files**: 3
 - **Number of Files with Incidents**: 3
 - **Lines of Code**: 512
-- **Estimated LOC to modify**: 20+ (at least 3.9% of the project)
+- **Estimated LOC to modify**: 30+ (at least 5.9% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Helpers\Tests.ContextHelpers.csproj](../projects/Tests.ContextHelpers.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Helpers\Tests.ContextHelpers.csproj](../projects/Tests.ContextHelpers.md)
 
 ## API Compatibility
 
@@ -28,7 +28,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 20 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 109 |  |
-| ***Total APIs Analyzed*** | ***129*** |  |
+| 🔵 Behavioral change | 30 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1625 |  |
+| ***Total APIs Analyzed*** | ***1655*** |  |
 

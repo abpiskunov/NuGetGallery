@@ -13,14 +13,14 @@
 - **Number of Files**: 1
 - **Number of Files with Incidents**: 2
 - **Lines of Code**: 371
-- **Estimated LOC to modify**: 4+ (at least 1.1% of the project)
+- **Estimated LOC to modify**: 6+ (at least 1.6% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\VerifyMicrosoftPackage\VerifyMicrosoftPackage.csproj](../projects/VerifyMicrosoftPackage.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGetGallery.Core.Facts\NuGetGallery.Core.Facts.csproj](../projects/NuGetGallery.Core.Facts.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\VerifyMicrosoftPackage\VerifyMicrosoftPackage.csproj](../projects/VerifyMicrosoftPackage.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\NuGetGallery.Core.Facts\NuGetGallery.Core.Facts.csproj](../projects/NuGetGallery.Core.Facts.md)
 
 ## API Compatibility
 
@@ -28,7 +28,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 4 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 420 |  |
-| ***Total APIs Analyzed*** | ***424*** |  |
+| 🔵 Behavioral change | 6 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1039 |  |
+| ***Total APIs Analyzed*** | ***1045*** |  |
 

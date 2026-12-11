@@ -19,11 +19,11 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Protocol.Catalog\NuGet.Protocol.Catalog.csproj](../projects/NuGet.Protocol.Catalog.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Protocol.Catalog\NuGet.Protocol.Catalog.csproj](../projects/NuGet.Protocol.Catalog.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.V3.Tests\NuGet.Services.V3.Tests.csproj](../projects/NuGet.Services.V3.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\NuGet.Services.V3.Tests\NuGet.Services.V3.Tests.csproj](../projects/NuGet.Services.V3.Tests.md)
 
 ## API Compatibility
 

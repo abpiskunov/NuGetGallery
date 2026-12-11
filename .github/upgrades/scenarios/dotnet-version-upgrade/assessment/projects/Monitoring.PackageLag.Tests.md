@@ -19,8 +19,8 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\PackageLagMonitor\Monitoring.PackageLag.csproj](../projects/Monitoring.PackageLag.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\PackageLagMonitor\Monitoring.PackageLag.csproj](../projects/Monitoring.PackageLag.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
 
 ## API Compatibility
 
@@ -29,6 +29,6 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 301 |  |
-| ***Total APIs Analyzed*** | ***301*** |  |
+| ✅ Compatible | 1901 |  |
+| ***Total APIs Analyzed*** | ***1901*** |  |
 

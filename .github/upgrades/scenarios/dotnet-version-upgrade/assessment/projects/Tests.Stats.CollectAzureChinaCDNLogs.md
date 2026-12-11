@@ -13,13 +13,13 @@
 - **Number of Files**: 2
 - **Number of Files with Incidents**: 2
 - **Lines of Code**: 442
-- **Estimated LOC to modify**: 2+ (at least 0.5% of the project)
+- **Estimated LOC to modify**: 4+ (at least 0.9% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Stats.CollectAzureChinaCDNLogs\Stats.CollectAzureChinaCDNLogs.csproj](../projects/Stats.CollectAzureChinaCDNLogs.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Stats.CollectAzureChinaCDNLogs\Stats.CollectAzureChinaCDNLogs.csproj](../projects/Stats.CollectAzureChinaCDNLogs.md)
 
 ## API Compatibility
 
@@ -27,7 +27,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 2 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 117 |  |
-| ***Total APIs Analyzed*** | ***119*** |  |
+| 🔵 Behavioral change | 4 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 867 |  |
+| ***Total APIs Analyzed*** | ***871*** |  |
 

@@ -13,26 +13,26 @@
 - **Number of Files**: 10
 - **Number of Files with Incidents**: 3
 - **Lines of Code**: 707
-- **Estimated LOC to modify**: 27+ (at least 3.8% of the project)
+- **Estimated LOC to modify**: 28+ (at least 4.0% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Jobs.Common\NuGet.Jobs.Common.csproj](../projects/NuGet.Jobs.Common.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Storage\NuGet.Services.Storage.csproj](../projects/NuGet.Services.Storage.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Stats.PostProcessReports.Tests\Stats.PostProcessReports.Tests.csproj](../projects/Stats.PostProcessReports.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Stats.PostProcessReports.Tests\Stats.PostProcessReports.Tests.csproj](../projects/Stats.PostProcessReports.Tests.md)
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
-| 🔴 Binary Incompatible | 0 | High - Require code changes |
+| 🔴 Binary Incompatible | 1 | High - Require code changes |
 | 🟡 Source Incompatible | 4 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 23 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 495 |  |
-| ***Total APIs Analyzed*** | ***522*** |  |
+| ✅ Compatible | 1119 |  |
+| ***Total APIs Analyzed*** | ***1147*** |  |
 

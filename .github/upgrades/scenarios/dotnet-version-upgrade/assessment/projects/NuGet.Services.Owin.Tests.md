@@ -13,13 +13,13 @@
 - **Number of Files**: 1
 - **Number of Files with Incidents**: 2
 - **Lines of Code**: 181
-- **Estimated LOC to modify**: 14+ (at least 7.7% of the project)
+- **Estimated LOC to modify**: 16+ (at least 8.8% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Owin\NuGet.Services.Owin.csproj](../projects/NuGet.Services.Owin.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Owin\NuGet.Services.Owin.csproj](../projects/NuGet.Services.Owin.md)
 
 ## API Compatibility
 
@@ -27,7 +27,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 14 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 152 |  |
-| ***Total APIs Analyzed*** | ***166*** |  |
+| 🔵 Behavioral change | 16 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 739 |  |
+| ***Total APIs Analyzed*** | ***755*** |  |
 

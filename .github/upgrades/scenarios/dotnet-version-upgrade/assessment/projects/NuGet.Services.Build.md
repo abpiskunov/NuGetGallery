@@ -19,7 +19,7 @@
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.Build.Tests\NuGet.Services.Build.Tests.csproj](../projects/NuGet.Services.Build.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\NuGet.Services.Build.Tests\NuGet.Services.Build.Tests.csproj](../projects/NuGet.Services.Build.Tests.md)
 
 ## API Compatibility
 
@@ -28,8 +28,8 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 1 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 379 |  |
-| ***Total APIs Analyzed*** | ***380*** |  |
+| ✅ Compatible | 781 |  |
+| ***Total APIs Analyzed*** | ***782*** |  |
 
 ## NuGet Package Issues
 

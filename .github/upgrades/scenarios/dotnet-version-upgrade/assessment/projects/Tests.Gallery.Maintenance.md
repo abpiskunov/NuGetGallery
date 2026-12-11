@@ -19,7 +19,7 @@
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Gallery.Maintenance\Gallery.Maintenance.csproj](../projects/Gallery.Maintenance.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Gallery.Maintenance\Gallery.Maintenance.csproj](../projects/Gallery.Maintenance.md)
 
 ## API Compatibility
 
@@ -28,6 +28,6 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 2 |  |
-| ***Total APIs Analyzed*** | ***2*** |  |
+| ✅ Compatible | 393 |  |
+| ***Total APIs Analyzed*** | ***393*** |  |
 

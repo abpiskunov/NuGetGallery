@@ -11,19 +11,19 @@
 - **Dependencies**: 1
 - **Dependants**: 1
 - **Number of Files**: 2
-- **Number of Files with Incidents**: 1
+- **Number of Files with Incidents**: 2
 - **Lines of Code**: 457
-- **Estimated LOC to modify**: 0+ (at least 0.0% of the project)
+- **Estimated LOC to modify**: 4+ (at least 0.9% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj](../projects/NuGet.Services.KeyVault.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj](../projects/NuGet.Services.KeyVault.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\SplitLargeFiles.Tests\SplitLargeFiles.Tests.csproj](../projects/SplitLargeFiles.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\SplitLargeFiles.Tests\SplitLargeFiles.Tests.csproj](../projects/SplitLargeFiles.Tests.md)
 
 ## API Compatibility
 
@@ -31,9 +31,9 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 533 |  |
-| ***Total APIs Analyzed*** | ***533*** |  |
+| 🔵 Behavioral change | 4 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1253 |  |
+| ***Total APIs Analyzed*** | ***1257*** |  |
 
 ## NuGet Package Issues
 

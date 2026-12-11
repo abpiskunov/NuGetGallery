@@ -11,26 +11,26 @@
 - **Dependencies**: 2
 - **Dependants**: 0
 - **Number of Files**: 15
-- **Number of Files with Incidents**: 2
+- **Number of Files with Incidents**: 3
 - **Lines of Code**: 2429
-- **Estimated LOC to modify**: 1+ (at least 0.0% of the project)
+- **Estimated LOC to modify**: 4+ (at least 0.2% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Configuration\NuGet.Services.Configuration.csproj](../projects/NuGet.Services.Configuration.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj](../projects/NuGet.Services.KeyVault.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Configuration\NuGet.Services.Configuration.csproj](../projects/NuGet.Services.Configuration.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj](../projects/NuGet.Services.KeyVault.md)
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
-| 🔴 Binary Incompatible | 1 | High - Require code changes |
+| 🔴 Binary Incompatible | 4 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 1357 |  |
-| ***Total APIs Analyzed*** | ***1358*** |  |
+| ✅ Compatible | 3203 |  |
+| ***Total APIs Analyzed*** | ***3207*** |  |
 
 ## NuGet Package Issues
 
@@ -45,5 +45,5 @@ Every project affected by these packages, and the versions the repository settle
 
 | Technology | Issues | Percentage | Migration Path |
 | :--- | :---: | :---: | :--- |
-| AppDomain APIs | 1 | 100.0% | AppDomain-related APIs that are unsupported in .NET Core due to architectural changes. AppDomains were used for isolation but have been replaced by AssemblyLoadContext API for loading assemblies. Most AppDomain scenarios are not supported; redesign application isolation approach. |
+| AppDomain APIs | 1 | 25.0% | AppDomain-related APIs that are unsupported in .NET Core due to architectural changes. AppDomains were used for isolation but have been replaced by AssemblyLoadContext API for loading assemblies. Most AppDomain scenarios are not supported; redesign application isolation approach. |
 

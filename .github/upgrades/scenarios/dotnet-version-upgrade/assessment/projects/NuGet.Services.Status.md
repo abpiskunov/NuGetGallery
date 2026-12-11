@@ -19,9 +19,9 @@
 
 **Depended on by (3)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Revalidate\NuGet.Services.Revalidate.csproj](../projects/NuGet.Services.Revalidate.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Status.Table\NuGet.Services.Status.Table.csproj](../projects/NuGet.Services.Status.Table.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Services.Status.Tests\NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Revalidate\NuGet.Services.Revalidate.csproj](../projects/NuGet.Services.Revalidate.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Status.Table\NuGet.Services.Status.Table.csproj](../projects/NuGet.Services.Status.Table.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\NuGet.Services.Status.Tests\NuGet.Services.Status.Tests.csproj](../projects/NuGet.Services.Status.Tests.md)
 
 ## API Compatibility
 
@@ -30,8 +30,8 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 579 |  |
-| ***Total APIs Analyzed*** | ***579*** |  |
+| ✅ Compatible | 991 |  |
+| ***Total APIs Analyzed*** | ***991*** |  |
 
 ## NuGet Package Issues
 

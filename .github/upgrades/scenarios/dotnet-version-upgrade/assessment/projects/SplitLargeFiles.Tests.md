@@ -19,8 +19,8 @@
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\SplitLargeFiles\SplitLargeFiles.csproj](../projects/SplitLargeFiles.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.Symbols.Tests\Validation.Symbols.Tests.csproj](../projects/Validation.Symbols.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\SplitLargeFiles\SplitLargeFiles.csproj](../projects/SplitLargeFiles.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Validation.Symbols.Tests\Validation.Symbols.Tests.csproj](../projects/Validation.Symbols.Tests.md)
 
 ## API Compatibility
 
@@ -29,6 +29,6 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 313 |  |
-| ***Total APIs Analyzed*** | ***313*** |  |
+| ✅ Compatible | 1107 |  |
+| ***Total APIs Analyzed*** | ***1107*** |  |
 

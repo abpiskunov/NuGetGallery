@@ -11,30 +11,30 @@
 - **Dependencies**: 2
 - **Dependants**: 1
 - **Number of Files**: 11
-- **Number of Files with Incidents**: 2
+- **Number of Files with Incidents**: 3
 - **Lines of Code**: 960
-- **Estimated LOC to modify**: 2+ (at least 0.2% of the project)
+- **Estimated LOC to modify**: 3+ (at least 0.3% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Validation.Symbols.Core\Validation.Symbols.Core.csproj](../projects/Validation.Symbols.Core.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Orchestrator\NuGet.Services.Validation.Orchestrator.csproj](../projects/NuGet.Services.Validation.Orchestrator.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Validation.Symbols.Core\Validation.Symbols.Core.csproj](../projects/Validation.Symbols.Core.md)
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.Symbols.Tests\Validation.Symbols.Tests.csproj](../projects/Validation.Symbols.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Validation.Symbols.Tests\Validation.Symbols.Tests.csproj](../projects/Validation.Symbols.Tests.md)
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
-| 🔴 Binary Incompatible | 0 | High - Require code changes |
+| 🔴 Binary Incompatible | 1 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 2 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 607 |  |
-| ***Total APIs Analyzed*** | ***609*** |  |
+| ✅ Compatible | 1568 |  |
+| ***Total APIs Analyzed*** | ***1571*** |  |
 
 ## NuGet Package Issues
 

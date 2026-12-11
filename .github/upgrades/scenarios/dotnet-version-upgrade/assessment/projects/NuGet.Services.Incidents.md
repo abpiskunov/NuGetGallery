@@ -19,7 +19,7 @@
 
 **Depended on by (1)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\StatusAggregator\StatusAggregator.csproj](../projects/StatusAggregator.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\StatusAggregator\StatusAggregator.csproj](../projects/StatusAggregator.md)
 
 ## API Compatibility
 
@@ -28,8 +28,8 @@
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 1 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 14 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 100 |  |
-| ***Total APIs Analyzed*** | ***115*** |  |
+| ✅ Compatible | 500 |  |
+| ***Total APIs Analyzed*** | ***515*** |  |
 
 ## NuGet Package Issues
 

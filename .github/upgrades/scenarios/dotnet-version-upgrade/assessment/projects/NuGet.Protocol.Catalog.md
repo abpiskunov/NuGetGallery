@@ -19,9 +19,9 @@
 
 **Depended on by (3)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\Catalog\NuGet.Services.Metadata.Catalog.csproj](../projects/NuGet.Services.Metadata.Catalog.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\PackageLagMonitor\Monitoring.PackageLag.csproj](../projects/Monitoring.PackageLag.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\NuGet.Protocol.Catalog.Tests\NuGet.Protocol.Catalog.Tests.csproj](../projects/NuGet.Protocol.Catalog.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\Catalog\NuGet.Services.Metadata.Catalog.csproj](../projects/NuGet.Services.Metadata.Catalog.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\PackageLagMonitor\Monitoring.PackageLag.csproj](../projects/Monitoring.PackageLag.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\NuGet.Protocol.Catalog.Tests\NuGet.Protocol.Catalog.Tests.csproj](../projects/NuGet.Protocol.Catalog.Tests.md)
 
 ## API Compatibility
 

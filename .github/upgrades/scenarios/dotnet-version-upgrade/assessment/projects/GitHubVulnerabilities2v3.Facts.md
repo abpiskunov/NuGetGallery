@@ -13,13 +13,13 @@
 - **Number of Files**: 1
 - **Number of Files with Incidents**: 2
 - **Lines of Code**: 525
-- **Estimated LOC to modify**: 4+ (at least 0.8% of the project)
+- **Estimated LOC to modify**: 42+ (at least 8.0% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\src\GitHubVulnerabilities2v3\GitHubVulnerabilities2V3.csproj](../projects/GitHubVulnerabilities2V3.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\src\GitHubVulnerabilities2v3\GitHubVulnerabilities2V3.csproj](../projects/GitHubVulnerabilities2V3.md)
 
 ## API Compatibility
 
@@ -27,7 +27,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 4 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 200 |  |
-| ***Total APIs Analyzed*** | ***204*** |  |
+| 🔵 Behavioral change | 42 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1476 |  |
+| ***Total APIs Analyzed*** | ***1518*** |  |
 

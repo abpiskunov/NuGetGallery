@@ -11,19 +11,19 @@
 - **Dependencies**: 0
 - **Dependants**: 0
 - **Number of Files**: 15
-- **Number of Files with Incidents**: 4
+- **Number of Files with Incidents**: 7
 - **Lines of Code**: 151
-- **Estimated LOC to modify**: 6+ (at least 4.0% of the project)
+- **Estimated LOC to modify**: 40+ (at least 26.5% of the project)
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
-| 🔴 Binary Incompatible | 4 | High - Require code changes |
-| 🟡 Source Incompatible | 2 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔴 Binary Incompatible | 36 | High - Require code changes |
+| 🟡 Source Incompatible | 4 | Medium - Needs re-compilation and potential conflicting API error fixing |
 | 🔵 Behavioral change | 0 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 9 |  |
-| ***Total APIs Analyzed*** | ***15*** |  |
+| ✅ Compatible | 415 |  |
+| ***Total APIs Analyzed*** | ***455*** |  |
 
 ## NuGet Package Issues
 
@@ -48,5 +48,5 @@ Every project affected by these packages, and the versions the repository settle
 
 | Technology | Issues | Percentage | Migration Path |
 | :--- | :---: | :---: | :--- |
-| ASP.NET Framework (System.Web) | 6 | 100.0% | Legacy ASP.NET Framework APIs for web applications (System.Web.*) that don't exist in ASP.NET Core due to architectural differences. ASP.NET Core represents a complete redesign of the web framework. Migrate to ASP.NET Core equivalents or consider System.Web.Adapters package for compatibility. |
+| ASP.NET Framework (System.Web) | 40 | 100.0% | Legacy ASP.NET Framework APIs for web applications (System.Web.*) that don't exist in ASP.NET Core due to architectural differences. ASP.NET Core represents a complete redesign of the web framework. Migrate to ASP.NET Core equivalents or consider System.Web.Adapters package for compatibility. |
 

@@ -11,21 +11,21 @@
 - **Dependencies**: 2
 - **Dependants**: 2
 - **Number of Files**: 9
-- **Number of Files with Incidents**: 5
+- **Number of Files with Incidents**: 6
 - **Lines of Code**: 1214
-- **Estimated LOC to modify**: 15+ (at least 1.2% of the project)
+- **Estimated LOC to modify**: 26+ (at least 2.1% of the project)
 
 ## Related Projects
 
 **Depends on (2)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Helpers\Tests.ContextHelpers.csproj](../projects/Tests.ContextHelpers.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.Helpers\Tests.ContextHelpers.csproj](../projects/Tests.ContextHelpers.md)
 
 **Depended on by (2)** — projects that reference this one:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ProcessSignature.Tests\Validation.PackageSigning.ProcessSignature.Tests.csproj](../projects/Validation.PackageSigning.ProcessSignature.Tests.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ValidateCertificate.Tests\Validation.PackageSigning.ValidateCertificate.Tests.csproj](../projects/Validation.PackageSigning.ValidateCertificate.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ProcessSignature.Tests\Validation.PackageSigning.ProcessSignature.Tests.csproj](../projects/Validation.PackageSigning.ProcessSignature.Tests.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\Validation.PackageSigning.ValidateCertificate.Tests\Validation.PackageSigning.ValidateCertificate.Tests.csproj](../projects/Validation.PackageSigning.ValidateCertificate.Tests.md)
 
 ## API Compatibility
 
@@ -33,9 +33,9 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 0 | High - Require code changes |
 | 🟡 Source Incompatible | 2 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 13 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 262 |  |
-| ***Total APIs Analyzed*** | ***277*** |  |
+| 🔵 Behavioral change | 24 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1001 |  |
+| ***Total APIs Analyzed*** | ***1027*** |  |
 
 ## NuGet Package Issues
 

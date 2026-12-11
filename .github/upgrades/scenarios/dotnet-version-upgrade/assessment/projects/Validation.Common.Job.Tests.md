@@ -13,13 +13,13 @@
 - **Number of Files**: 15
 - **Number of Files with Incidents**: 3
 - **Lines of Code**: 1187
-- **Estimated LOC to modify**: 14+ (at least 1.2% of the project)
+- **Estimated LOC to modify**: 19+ (at least 1.6% of the project)
 
 ## Related Projects
 
 **Depends on (1)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\0j5ghgbhz5mn\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
+- [Q:\\.copilot_work\studio-home-spec29\sb\bz8kw27c9c66\abpiskunov-NuGetGallery\tests\TestUtil\TestUtil.csproj](../projects/TestUtil.md)
 
 ## API Compatibility
 
@@ -27,7 +27,7 @@
 | :--- | :---: | :--- |
 | 🔴 Binary Incompatible | 2 | High - Require code changes |
 | 🟡 Source Incompatible | 0 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 12 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 373 |  |
-| ***Total APIs Analyzed*** | ***387*** |  |
+| 🔵 Behavioral change | 17 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 1334 |  |
+| ***Total APIs Analyzed*** | ***1353*** |  |
 
