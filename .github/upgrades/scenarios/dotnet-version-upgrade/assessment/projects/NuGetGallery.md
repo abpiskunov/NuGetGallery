@@ -9,48 +9,42 @@
 - **SDK-style**: False
 - **Project Kind:** Wap
 - **Dependencies**: 16
-- **Dependants**: 3
+- **Dependants**: 0
 - **Number of Files**: 1369
-- **Number of Files with Incidents**: 178
+- **Number of Files with Incidents**: 292
 - **Lines of Code**: 82957
-- **Estimated LOC to modify**: 2379+ (at least 2.9% of the project)
+- **Estimated LOC to modify**: 8591+ (at least 10.4% of the project)
 
 ## Related Projects
 
 **Depends on (16)** — projects this one references:
 
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Configuration\NuGet.Services.Configuration.csproj](../projects/NuGet.Services.Configuration.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Contracts\NuGet.Services.Contracts.csproj](../projects/NuGet.Services.Contracts.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Entities\NuGet.Services.Entities.csproj](../projects/NuGet.Services.Entities.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.FeatureFlags\NuGet.Services.FeatureFlags.csproj](../projects/NuGet.Services.FeatureFlags.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj](../projects/NuGet.Services.KeyVault.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Licenses\NuGet.Services.Licenses.csproj](../projects/NuGet.Services.Licenses.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Logging\NuGet.Services.Logging.csproj](../projects/NuGet.Services.Logging.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging.Email\NuGet.Services.Messaging.Email.csproj](../projects/NuGet.Services.Messaging.Email.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj](../projects/NuGet.Services.Messaging.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Owin\NuGet.Services.Owin.csproj](../projects/NuGet.Services.Owin.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.ServiceBus\NuGet.Services.ServiceBus.csproj](../projects/NuGet.Services.ServiceBus.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Sql\NuGet.Services.Sql.csproj](../projects/NuGet.Services.Sql.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Issues\NuGet.Services.Validation.Issues.csproj](../projects/NuGet.Services.Validation.Issues.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGet.Services.Validation\NuGet.Services.Validation.csproj](../projects/NuGet.Services.Validation.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGetGallery.Core\NuGetGallery.Core.csproj](../projects/NuGetGallery.Core.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\NuGetGallery.Services\NuGetGallery.Services.csproj](../projects/NuGetGallery.Services.md)
-
-**Depended on by (3)** — projects that reference this one:
-
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\DatabaseMigrationTools\DatabaseMigrationTools.csproj](../projects/DatabaseMigrationTools.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\src\GalleryTools\GalleryTools.csproj](../projects/GalleryTools.md)
-- [Q:\\.copilot_work\studio-home-spec29\sb\bzjfg4kg6h05\abpiskunov-NuGetGallery\tests\NuGetGallery.Facts\NuGetGallery.Facts.csproj](../projects/NuGetGallery.Facts.md)
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Configuration\NuGet.Services.Configuration.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Contracts\NuGet.Services.Contracts.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Entities\NuGet.Services.Entities.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.FeatureFlags\NuGet.Services.FeatureFlags.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.KeyVault\NuGet.Services.KeyVault.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Licenses\NuGet.Services.Licenses.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Logging\NuGet.Services.Logging.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging.Email\NuGet.Services.Messaging.Email.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Messaging\NuGet.Services.Messaging.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Owin\NuGet.Services.Owin.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.ServiceBus\NuGet.Services.ServiceBus.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Sql\NuGet.Services.Sql.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Validation.Issues\NuGet.Services.Validation.Issues.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGet.Services.Validation\NuGet.Services.Validation.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGetGallery.Core\NuGetGallery.Core.csproj
+- Q:\\.copilot_work\studio-home-spec29\sb\p2631h7gscen\abpiskunov-NuGetGallery\src\NuGetGallery.Services\NuGetGallery.Services.csproj
 
 ## API Compatibility
 
 | Category | Count | Impact |
 | :--- | :---: | :--- |
-| 🔴 Binary Incompatible | 1727 | High - Require code changes |
-| 🟡 Source Incompatible | 486 | Medium - Needs re-compilation and potential conflicting API error fixing |
-| 🔵 Behavioral change | 166 | Low - Behavioral changes that may require testing at runtime |
-| ✅ Compatible | 37000 |  |
-| ***Total APIs Analyzed*** | ***39379*** |  |
+| 🔴 Binary Incompatible | 7526 | High - Require code changes |
+| 🟡 Source Incompatible | 836 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔵 Behavioral change | 229 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 51264 |  |
+| ***Total APIs Analyzed*** | ***59855*** |  |
 
 ## NuGet Package Issues
 
@@ -61,6 +55,7 @@
 | Autofac.Owin | 4.2.0 | — | 🔴 Mandatory | NuGet package is incompatible |
 | Autofac.WebApi2 | 4.1.0 | — | 🔴 Mandatory | NuGet package is incompatible |
 | EntityFramework | 6.5.1 | 6.5.2 | 🟡 Potential | NuGet package upgrade is recommended |
+| HtmlSanitizer | 9.0.892 | 9.1.973 | 🔴 Mandatory | NuGet package is incompatible. Lowest version with no known vulnerabilities; the newest version is 11.0.75. |
 | HtmlSanitizer | 9.0.892 | 9.1.973 | 🔵 Optional | NuGet package contains security vulnerability. Lowest version with no known vulnerabilities; the newest version is 11.0.75. |
 | Lucene.Net | 3.0.3 | — | 🔴 Mandatory | NuGet package is incompatible |
 | Lucene.Net.Contrib | 3.0.3 | — | 🔴 Mandatory | NuGet package is incompatible |
@@ -115,8 +110,8 @@ Every project affected by these packages, and the versions the repository settle
 | Manual redirect conflicts with auto-generated version | 🔴 Mandatory | Manual redirect for Microsoft.Extensions.Logging targets 8.0.0.1 but auto-generation would target 8.0.1 (MSB3836 conflict) | An explicit binding redirect targets a different version than what auto-generation would produce. MSBuild will throw MSB3836 conflict error because it cannot determine which redirect wins. |
 | Manual redirect conflicts with auto-generated version | 🔴 Mandatory | Manual redirect for Microsoft.Extensions.DependencyInjection targets 8.0.0.1 but auto-generation would target 8.0.1 (MSB3836 conflict) | An explicit binding redirect targets a different version than what auto-generation would produce. MSBuild will throw MSB3836 conflict error because it cannot determine which redirect wins. |
 | Manual redirect conflicts with auto-generated version | 🔴 Mandatory | Manual redirect for EntityFramework targets 6.0.0.0 but auto-generation would target 6.5.1 (MSB3836 conflict) | An explicit binding redirect targets a different version than what auto-generation would produce. MSBuild will throw MSB3836 conflict error because it cannot determine which redirect wins. |
-| Binding redirect forces version downgrade | 🟡 Potential | Binding redirect for Microsoft.Extensions.DependencyInjection targets 8.0.0.1 but package provides 8.0.1 | A binding redirect's newVersion is lower than the version provided by the NuGet package. This forced downgrade usually causes a load failure at runtime because the expected assembly version is not available. |
 | Binding redirect forces version downgrade | 🟡 Potential | Binding redirect for EntityFramework targets 6.0.0.0 but package provides 6.5.1 | A binding redirect's newVersion is lower than the version provided by the NuGet package. This forced downgrade usually causes a load failure at runtime because the expected assembly version is not available. |
+| Binding redirect forces version downgrade | 🟡 Potential | Binding redirect for Microsoft.Extensions.DependencyInjection targets 8.0.0.1 but package provides 8.0.1 | A binding redirect's newVersion is lower than the version provided by the NuGet package. This forced downgrade usually causes a load failure at runtime because the expected assembly version is not available. |
 | Binding redirect forces version downgrade | 🟡 Potential | Binding redirect for Microsoft.Extensions.Logging targets 8.0.0.1 but package provides 8.0.1 | A binding redirect's newVersion is lower than the version provided by the NuGet package. This forced downgrade usually causes a load failure at runtime because the expected assembly version is not available. |
 | Binding redirect forces version downgrade | 🟡 Potential | Binding redirect for Microsoft.Extensions.Logging.Abstractions targets 8.0.0.3 but package provides 8.0.3 | A binding redirect's newVersion is lower than the version provided by the NuGet package. This forced downgrade usually causes a load failure at runtime because the expected assembly version is not available. |
 | Binding redirect forces version downgrade | 🟡 Potential | Binding redirect for System.Text.Json targets 8.0.0.6 but package provides 8.0.6 | A binding redirect's newVersion is lower than the version provided by the NuGet package. This forced downgrade usually causes a load failure at runtime because the expected assembly version is not available. |
@@ -125,9 +120,10 @@ Every project affected by these packages, and the versions the repository settle
 
 | Technology | Issues | Percentage | Migration Path |
 | :--- | :---: | :---: | :--- |
-| Deprecated Remoting & Serialization | 2 | 0.1% | Legacy .NET Remoting, BinaryFormatter, and related serialization APIs that are deprecated and removed for security reasons. Remoting provided distributed object communication but had significant security vulnerabilities. Migrate to gRPC, HTTP APIs, or modern serialization (System.Text.Json, protobuf). |
-| WCF Client APIs | 44 | 1.8% | WCF client-side APIs for building service clients that communicate with WCF services. These APIs are available as exact equivalents via NuGet packages - add System.ServiceModel.* NuGet packages (System.ServiceModel.Http, System.ServiceModel.Primitives, System.ServiceModel.NetTcp, etc.) |
-| Legacy Cryptography | 2 | 0.1% | Obsolete or insecure cryptographic algorithms that have been deprecated for security reasons. These algorithms are no longer considered secure by modern standards. Migrate to modern cryptographic APIs using secure algorithms. |
-| ASP.NET Framework (System.Web) | 2135 | 89.7% | Legacy ASP.NET Framework APIs for web applications (System.Web.*) that don't exist in ASP.NET Core due to architectural differences. ASP.NET Core represents a complete redesign of the web framework. Migrate to ASP.NET Core equivalents or consider System.Web.Adapters package for compatibility. |
-| Legacy Configuration System | 6 | 0.3% | Legacy XML-based configuration system (app.config/web.config) that has been replaced by a more flexible configuration model in .NET Core. The old system was rigid and XML-based. Migrate to Microsoft.Extensions.Configuration with JSON/environment variables; use System.Configuration.ConfigurationManager NuGet package as interim bridge if needed. |
+| WCF Data Services | 24 | 0.3% | WCF Data Services (OData) APIs for exposing data through OData endpoints that are not supported in .NET Core/.NET. WCF Data Services provided OData v1-v3 support but is obsolete. Migrate to OData v4+ libraries or ASP.NET Core OData. |
+| Deprecated Remoting & Serialization | 4 | 0.0% | Legacy .NET Remoting, BinaryFormatter, and related serialization APIs that are deprecated and removed for security reasons. Remoting provided distributed object communication but had significant security vulnerabilities. Migrate to gRPC, HTTP APIs, or modern serialization (System.Text.Json, protobuf). |
+| WCF Client APIs | 45 | 0.5% | WCF client-side APIs for building service clients that communicate with WCF services. These APIs are available as exact equivalents via NuGet packages - add System.ServiceModel.* NuGet packages (System.ServiceModel.Http, System.ServiceModel.Primitives, System.ServiceModel.NetTcp, etc.) |
+| Legacy Cryptography | 2 | 0.0% | Obsolete or insecure cryptographic algorithms that have been deprecated for security reasons. These algorithms are no longer considered secure by modern standards. Migrate to modern cryptographic APIs using secure algorithms. |
+| ASP.NET Framework (System.Web) | 8233 | 95.8% | Legacy ASP.NET Framework APIs for web applications (System.Web.*) that don't exist in ASP.NET Core due to architectural differences. ASP.NET Core represents a complete redesign of the web framework. Migrate to ASP.NET Core equivalents or consider System.Web.Adapters package for compatibility. |
+| Legacy Configuration System | 6 | 0.1% | Legacy XML-based configuration system (app.config/web.config) that has been replaced by a more flexible configuration model in .NET Core. The old system was rigid and XML-based. Migrate to Microsoft.Extensions.Configuration with JSON/environment variables; use System.Configuration.ConfigurationManager NuGet package as interim bridge if needed. |
 

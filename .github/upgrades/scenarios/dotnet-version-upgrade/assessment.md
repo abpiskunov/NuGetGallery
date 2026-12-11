@@ -2,7 +2,7 @@
 
 This document provides a comprehensive overview of the projects and their dependencies in the context of upgrading to .NETCoreApp,Version=v10.0.
 
-> **Coverage disclosure:** all 143 projects were published at commit 841573842, but the scan ran without a full restore/compile, so code-based (API) counts are a lower bound and findings are partial. Snippets were published under the 16384-byte limit.
+> **Coverage disclosure:** all 143 projects were published at commit 841573842, but the scan ran without a full restore/compile, so code-based (API) counts are a lower bound and findings are partial. Snippets were published under the 16384-byte limit. `src/NuGetGallery/NuGetGallery.csproj` was then rescanned with a full restore (`assessment_01M9HFPE2ZAJ2NQ1SR4KD2RQS2`, 8,678 incidents, 222 in `Controllers/ApiController.cs` including the line-538 Api.0001/Api.0002 findings (the 19,980-byte snippet there is referenced by path and line range, `ApiController.cs:538`, not repeated)); its project page reflects that scan. The other 142 projects keep the earlier partial counts.
 
 Detailed findings live alongside this file in `assessment/`. This page is the index: read it first, then open only the documents you need.
 
