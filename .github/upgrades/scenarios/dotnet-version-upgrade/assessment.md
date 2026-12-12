@@ -1,85 +1,119 @@
-# .NET 10 upgrade assessment (synthesis)
+# Projects and dependencies analysis
 
-Repository: abpiskunov/NuGetGallery, commit `29a88885c07a2b30ef71ce9f010a0913a04e9d9d`.
-Target: .NET 10 (LTS). Scope: all .NET projects in the repository, no exclusions (user-approved).
-No code was changed by this synthesis.
+This document provides a comprehensive overview of the projects and their dependencies in the context of upgrading to .NETCoreApp,Version=v10.0.
 
-## 1. Coverage check
+Detailed findings live alongside this file in `assessment/`. This page is the index: read it first, then open only the documents you need.
 
-The graph holds 143 distinct project nodes, all `evaluation=evaluated`, `platform=dotnet`, `buildSystem=msbuild`. Sorting them by relative path and splitting at the scan boundaries gives exactly the planned partition, with no overlap and no gap:
+## Table of Contents
 
-| Scan | Task | Range (sorted) | Projects | Current assessment | Notes |
-|---|---|---|---|---|---|
-| A | tsk_01M79K7FNNJM33J87Y97EB77Z4 | `src/AccountDeleter` .. `src/NuGet.Services.Validation.Orchestrator` | 48 | assessment_01M79QPPR4SNR060ABP0KCC0NA (completed); 46 projects were published earlier under superseded assessment_01M79MN5XAKF55RNP9KSM1F86C, DatabaseMigrationTools and GalleryTools last | all 48 published |
-| B | tsk_01M79K7FNNG2Y677YWQAEQFSYT | `src/NuGet.Services.Validation` .. `tests/NuGet.Services.Configuration.Tests` | 48 | assessment_01M79MG0CP4Y51GNQ4Q1JAQZXY (completed) | 45 analyzer-published; 3 read directly (section 4) |
-| C | tsk_01M79K7FNN54SHR61WZ1DWYRBA | `tests/NuGet.Services.Contracts.Tests` .. `tools/AzureSqlConnectionTest` | 47 | assessment_01M7A0EK8QM26S3CWNKVG6AMA7 (completed, 47 analyzed in 6 batches, 0 failed) | includes `tools/AzureSqlConnectionTest` |
+- [Executive Summary](#executive-summary)
+  - [Highlevel Metrics](#highlevel-metrics)
+  - [Projects Compatibility](#projects-compatibility)
+  - [Package Compatibility](#package-compatibility)
+  - [API Compatibility](#api-compatibility)
+  - [Binding Redirect Configuration](#binding-redirect-configuration)
+- [Top API Migration Challenges](#top-api-migration-challenges)
+  - [Technologies and Features](#technologies-and-features)
+  - [Most Frequent API Issues](#most-frequent-api-issues)
+- [Detailed Reports](#detailed-reports)
+  - [Aggregate NuGet packages details](assessment/nuget/aggregate-packages.md)
+  - [Most Frequent API Issues (complete list)](assessment/api-issues/most-frequent-api-issues.md)
+  - [Project Details](#project-details)
 
-Total 48 + 48 + 47 = 143 = graph project count (src 80, tests 62, tools 1). **Uncovered projects: none.** No project is assigned to two scans. No rescan was run.
+## Executive Summary
 
-Caveats:
-- Each completed assessment still carries the analyzer's generic "incomplete inventory/findings coverage; absence is not resolution" per-project warnings. They are advisory, not failure statuses.
-- Earlier attempts (timeouts, MCP -32001, on 47-48 project lists) are failed or superseded. Only the assessments above count.
-- `src/Stats.Warehouse/Stats.Warehouse.sqlproj` is an SSDT SQL project. It is not a csproj, is not among the 143 and needs no retarget.
+### Highlevel Metrics
 
-## 2. Findings summary
+| Metric | Count | Status |
+| :--- | :---: | :--- |
+| Total Projects | 143 | 138 require upgrade |
+| Total NuGet Packages | 394 | 65 need upgrade |
+| Total Code Files | 2797 |  |
+| Total Code Files with Incidents | 975 |  |
+| Total Lines of Code | 385001 |  |
+| Total Number of Issues | 14685 |  |
+| Proposed Target Framework | net10.0, net472;netstandard2.0;net10.0, net472;netstandard2.1;net10.0 |  |
+| Estimated LOC to modify | 14366+ | at least 3.7% of codebase |
 
-Graph findings (all severity `potential`, target `net10.0`; counts include rows from superseded assessment_01M79MN5XAKF55RNP9KSM1F86C, so treat them as upper bounds):
+### Projects Compatibility
 
-- 135 x Project.0002 "target framework(s) needs to be changed" (analyzer severity mandatory), one per net472-targeting project.
-- 64 x Api.0003 behavioral change (mostly "URI length limits removed" x61, .NET 9 obsoletions x5).
-- 39 x Api.0002 source incompatible (mainly `System.Data.SqlClient` 4.8.6 reference needed x21; `Microsoft.AspNetCore.SystemWebAdapters` 1.4.0 x5; obsolete X509Certificate/X509Certificate2 constructors x4).
-- 7 x Api.0001 binary incompatible.
-- 34 x NuGet.0002 package upgrade recommended; 3 x NuGet.0003 package functionality in framework; 2 x NuGet.0001 package incompatible.
+| Difficulty | Projects | Percentage |
+| :--- | :---: | :---: |
+| 🔴 High | 2 | 1.4% |
+| 🟡 Medium | 2 | 1.4% |
+| 🟢 Low | 134 | 93.7% |
+| ✅ None | 5 | 3.5% |
+| ***Total Projects*** | ***143*** | ***100%*** |
 
-## 3. Target frameworks today (from project files)
+🧪 **Test Coverage** — 67 of these projects are risky enough to add behavior-locking tests before upgrading, to catch regressions the upgrade may introduce. Requires the **dotnet-test** plugin. The per-project breakdown is in [the project inventory](assessment/projects/index.md).
 
-| TargetFramework(s) | Projects |
-|---|---|
-| `net472` | 106 |
-| `net472;netstandard2.0` | 16 |
-| `net472;netstandard2.1` | 11 |
-| `net10.0` | 5 (already on target; includes the Aspire AppHost projects) |
-| `net8.0` | 2 |
-| `net6.0` | 1 |
-| no TFM property | 2 (the two non-SDK web projects, net472 via `TargetFrameworkVersion` v4.7.2) |
+This repository has 143 projects. The per-project compatibility table is in [the project inventory](assessment/projects/index.md).
 
-Roles: 81 application and 62 test projects.
+### Package Compatibility
 
-## 4. Evaluated build facts
+| Status | Count | Percentage |
+| :--- | :---: | :---: |
+| ✅ Compatible | 329 | 83.5% |
+| ⚠️ Incompatible | 41 | 10.4% |
+| 🔄 Upgrade Recommended | 24 | 6.1% |
+| ***Total NuGet Packages*** | ***394*** | ***100%*** |
 
-- `global.json` pins SDK `8.0.318`, `rollForward: latestMajor`, no prerelease. Update it for a .NET 10 SDK.
-- No `Directory.Build.props`. Root `Directory.Build.targets` carries package-ownership metadata (authors, license, symbols). Root `Directory.Packages.props` enables central package management (`ManagePackageVersionsCentrally`, `EnablePackageVersionOverride`), so package bumps are made in one file.
-- Conditional `ItemGroup`s on `$(TargetFramework)` (`net472` vs `netstandard2.x`) are used in the multi-target libraries (for example `NuGetGallery.Services` references `Microsoft.AspNet.Mvc` only for `net472`).
-- Project format: 141 of 143 are SDK-style. The two non-SDK projects are `src/NuGetGallery/NuGetGallery.csproj` and `src/NuGetCDNRedirect/NuGetCDNRedirect.csproj`; both use PackageReference. The only `packages.config` is at the repository root and belongs to no project.
-- No cloud service (`.ccproj`, `.cscfg`) projects.
-- ASP.NET / web hosts: `NuGetGallery` (classic ASP.NET MVC on System.Web, IIS Express), `NuGetCDNRedirect` (classic ASP.NET). Other web-flavoured projects (`Microsoft.PackageManagement.Search.Web` net6.0, one `Microsoft.NET.Sdk.Web` net8.0 project) are already ASP.NET Core. `NuGetGallery.AppHost` uses `Aspire.AppHost.Sdk/13.5.3` and is already net10.0.
-- The analyzer could not load three scan-B projects (assessed from direct reads, recorded in tsk_01M79K7FNNG2Y677YWQAEQFSYT test_report v4): `NuGetGallery`, `NuGetCDNRedirect`, `tests/GitHubVulnerabilities2Db.Facts` (blocked on NuGetGallery). Their graph nodes exist and are evaluated.
+### API Compatibility
 
-## 5. Dependency structure
+| Category | Count | Impact |
+| :--- | :---: | :--- |
+| 🔴 Binary Incompatible | 8312 | High - Require code changes |
+| 🟡 Source Incompatible | 2133 | Medium - Needs re-compilation and potential conflicting API error fixing |
+| 🔵 Behavioral change | 3921 | Low - Behavioral changes that may require testing at runtime |
+| ✅ Compatible | 378385 |  |
+| ***Total APIs Analyzed*** | ***392751*** |  |
 
-Project-reference layering among the 143 projects has 13 levels (L0..L12); counts per level: 14/20/13/6/2/4/18/18/15/16/10/6/1. Most depended on: `NuGet.Jobs.Common` (23 dependents), `NuGet.Services.Contracts` (12), `NuGet.Services.Storage` (11), `Validation.Common.Job` (10), `tests/TestUtil` (9), `tests/Validation.PackageSigning.Helpers` (9), `NuGet.Services.KeyVault` (8), `NuGet.Services.ServiceBus` (8).
+### Binding Redirect Configuration
 
-`NuGetGallery` references 16 projects (`NuGet.Services.{Configuration,Contracts,Entities,FeatureFlags,KeyVault,Licenses,Logging,Messaging.Email,Messaging,Owin,ServiceBus,Sql,Validation.Issues,Validation}`, `NuGetGallery.Core`, `NuGetGallery.Services`). `GalleryTools`, `DatabaseMigrationTools`, `tests/NuGetGallery.Facts` and (transitively) `tests/GitHubVulnerabilities2Db.Facts` depend on it and cannot leave net472 before the host does.
+| Severity | Count | Description |
+| :--- | :---: | :--- |
+| 🔴Mandatory | 7 | Must be fixed to avoid runtime failures |
+| 🟡Potential | 6 | May cause issues in certain scenarios |
+| ***Total Binding Issues*** | ***13*** | ***Across 2 project(s)*** |
 
-## 6. Blockers and unresolved decisions
+## Top API Migration Challenges
 
-1. **NuGetGallery host** (ASP.NET MVC / System.Web / OWIN, non-SDK). It needs SDK-style conversion (`convert_dotnet_project_to_sdk_style`) first and a strategy decision: port to ASP.NET Core (with `Microsoft.AspNetCore.SystemWebAdapters` as a bridge) versus keeping the host on net472. Its dependents (section 5) are blocked on it.
-2. **NuGetCDNRedirect**: non-SDK classic ASP.NET, no references, no dependents. Independent, but needs the same conversion and hosting decision.
-3. **Data access**: `System.Data.SqlClient` is required in 21 places. Decide between keeping it and moving to `Microsoft.Data.SqlClient`; check Entity Framework package compatibility for `NuGet.Services.Entities` and dependents.
-4. **Legacy OWIN/MVC packages** in the central package list (Autofac.Mvc5, Autofac.Owin and similar) need net10 version research.
-5. **Library targeting policy**: 27 libraries multi-target `net472` plus `netstandard2.0/2.1`. Decide whether to add `net10.0`, replace net472, or keep the netstandard asset.
-6. **SDK pin** in `global.json` and any pipeline SDK settings must follow .NET 10.
-7. Analyzer coverage is advisory (3 manually assessed projects, generic coverage warnings); a restore and build of the first wave is the real proof.
+### Technologies and Features
 
-## 7. Proposed delivery waves
+| Technology | Issues | Percentage | Migration Path |
+| :--- | :---: | :---: | :--- |
+| ASP.NET Framework (System.Web) | 9595 | 66.8% | Legacy ASP.NET Framework APIs for web applications (System.Web.*) that don't exist in ASP.NET Core due to architectural differences. ASP.NET Core represents a complete redesign of the web framework. Migrate to ASP.NET Core equivalents or consider System.Web.Adapters package for compatibility. |
+| Legacy Configuration System | 57 | 0.4% | Legacy XML-based configuration system (app.config/web.config) that has been replaced by a more flexible configuration model in .NET Core. The old system was rigid and XML-based. Migrate to Microsoft.Extensions.Configuration with JSON/environment variables; use System.Configuration.ConfigurationManager NuGet package as interim bridge if needed. |
+| WCF Client APIs | 45 | 0.3% | WCF client-side APIs for building service clients that communicate with WCF services. These APIs are available as exact equivalents via NuGet packages - add System.ServiceModel.* NuGet packages (System.ServiceModel.Http, System.ServiceModel.Primitives, System.ServiceModel.NetTcp, etc.) |
+| WCF Data Services | 24 | 0.2% | WCF Data Services (OData) APIs for exposing data through OData endpoints that are not supported in .NET Core/.NET. WCF Data Services provided OData v1-v3 support but is obsolete. Migrate to OData v4+ libraries or ASP.NET Core OData. |
+| Legacy Cryptography | 14 | 0.1% | Obsolete or insecure cryptographic algorithms that have been deprecated for security reasons. These algorithms are no longer considered secure by modern standards. Migrate to modern cryptographic APIs using secure algorithms. |
+| IdentityModel & Claims-based Security | 12 | 0.1% | Windows Identity Foundation (WIF), SAML, and claims-based authentication APIs that have been replaced by modern identity libraries. WIF was the original identity framework for .NET Framework. Migrate to Microsoft.IdentityModel.* packages (modern identity stack). |
+| Deprecated Remoting & Serialization | 8 | 0.1% | Legacy .NET Remoting, BinaryFormatter, and related serialization APIs that are deprecated and removed for security reasons. Remoting provided distributed object communication but had significant security vulnerabilities. Migrate to gRPC, HTTP APIs, or modern serialization (System.Text.Json, protobuf). |
+| AppDomain APIs | 1 | 0.0% | AppDomain-related APIs that are unsupported in .NET Core due to architectural changes. AppDomains were used for isolation but have been replaced by AssemblyLoadContext API for loading assemblies. Most AppDomain scenarios are not supported; redesign application isolation approach. |
 
-Clusters are not delivery waves. These waves follow dependency layering and risk; each wave Stage refines its own membership.
+### Most Frequent API Issues
 
-1. **Wave 0 - decision spikes (findings only)**: NuGetGallery hosting strategy, SqlClient/EF package direction, library multi-target policy.
-2. **Wave 1 - already-modern and leaf libraries (L0-L1)**: the 5 net10.0, 2 net8.0 and 1 net6.0 projects plus leaf libraries (`NuGet.Services.Contracts`, `Storage`, `KeyVault`, `Entities`, `Configuration`, `Logging`, `Sql`, `Cursor`, `ServiceBus`) and their tests. Update `global.json` and central package versions here.
-3. **Wave 2 - shared libraries and test helpers (L2-L5)**: `NuGetGallery.Core`, prerequisites of `NuGet.Jobs.Common`, `tests/TestUtil`, `Validation.PackageSigning.Helpers`.
-4. **Wave 3 - job and validation executables (L6-L11)**: the `src` Exe projects and their tests (Jobs, Stats.*, Validation.*, Catalog, AzureSearch, StatusAggregator), grouped by shared dependency (`NuGet.Jobs.Common`, `Validation.Common.Job`).
-5. **Wave 4 - NuGetGallery host and dependents**: SDK conversion, host retarget per the spike result, then `GalleryTools`, `DatabaseMigrationTools`, `tests/NuGetGallery.Facts`, `tests/GitHubVulnerabilities2Db.Facts`, `NuGetCDNRedirect` and the functional tests.
-6. **Final validation Stage**: depends on every code-changing wave; restore, build and test all 143 projects.
+| API | Count | Percentage | Category |
+| :--- | :---: | :---: | :--- |
+| T:System.Uri | 3012 | 21.0% | Behavioral Change |
+| T:System.Web.Mvc.ActionResult | 420 | 2.9% | Binary Incompatible |
+| M:System.Uri.#ctor(System.String) | 378 | 2.6% | Behavioral Change |
+| T:System.Web.Mvc.JsonResult | 333 | 2.3% | Binary Incompatible |
+| T:System.Web.Mvc.UrlHelper | 300 | 2.1% | Binary Incompatible |
+| T:System.Web.HttpContextBase | 246 | 1.7% | Source Incompatible |
+| P:System.Uri.AbsoluteUri | 207 | 1.4% | Behavioral Change |
+| T:System.Web.HttpRequestBase | 173 | 1.2% | Source Incompatible |
+| T:System.Web.Mvc.ViewResult | 143 | 1.0% | Binary Incompatible |
+| T:System.Web.Routing.Route | 135 | 0.9% | Binary Incompatible |
 
-Soft-checkpoint signals present for planning: more than one wave, more than 50 projects, ASP.NET host in scope, blockers reported.
+The table above is the top 10. See [the complete list](assessment/api-issues/most-frequent-api-issues.md) for every affected API.
+
+## Detailed Reports
+
+- [Aggregate NuGet packages details](assessment/nuget/aggregate-packages.md)
+- [Most Frequent API Issues (complete list)](assessment/api-issues/most-frequent-api-issues.md)
+
+### Project Details
+
+- [All 143 projects](assessment/projects/index.md)
+
