@@ -35,6 +35,11 @@ stages:
   - job: TriggerTargetPipelines
     displayName: "Trigger target pipelines"
     steps:
+    - task: UseDotNet@2
+      displayName: Use .NET SDK 10
+      inputs:
+        packageType: sdk
+        version: 10.0.x
     - ${{ each pipeline in parameters.TargetPipelines }}:
       - powershell: |
           $body = @{
