@@ -8,6 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="WindowsAzure.Storage" />
+    <PackageReference Include="System.Text.RegularExpressions" />
+    <PackageReference Include="System.Net.Http" />
     <ProjectReference Include="..\Catalog\NuGet.Services.Metadata.Catalog.csproj" />
     <ProjectReference Include="..\Validation.Common.Job\Validation.Common.Job.csproj" />
   </ItemGroup>
